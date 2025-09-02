@@ -1,0 +1,71 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:html="http://www.w3.org/1999/xhtml" controllerName="SAT.controller.expediciones.ListadoCajas">
+	<App>
+		<pages>
+			<Page showHeader="false" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<semantic:SemanticPage preserveHeaderStateOnScroll="true" toggleHeaderOnTitleClick="True" headerExpanded="true"  id="detailPage" busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
+					<semantic:titleHeading>
+						<Title xmlns="sap.m" text="{i18n>label_listado_cajas}" level="H2" textAlign="Center" width="100%"/>
+					</semantic:titleHeading>
+					<semantic:headerContent  headerExpanded="true">
+						<HBox width="100%" id="hbox2">
+							<items>
+								<HBox width="100%" id="hbox2_1563264108603">
+									<items>
+										<HBox width="100%" id="hbox2_1563266756977" alignContent="Center" alignItems="Center">
+											<items>
+												<Label text="{i18n>label_busca_caja}" width="100%" id="label2" design="Bold"/>
+											</items>
+										</HBox>
+										<HBox width="100%" id="hbox1_1563266724243">
+											<items>
+												<Button xmlns="sap.m" id="buttonBuscar" icon="sap-icon://search" press="action"
+													xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+													action:wiring="\{'press':\{'navigation':\{'routeName':'BuscarCaja'\}\}\}"/>
+											</items>
+										</HBox>
+									</items>
+								</HBox>
+							</items>
+						</HBox>
+					</semantic:headerContent>
+					<semantic:content>
+						<List xmlns="sap.m" items="{path: '/listaCajas'}" id="listaCajas">
+							<!--<NotificationListGroup title="{title}" datetime="{Cantidad}" showCloseButton="{showCloseButton}" authorPicture="{authorPicture}"-->
+							<!--	close="{onGroupClose}">-->
+							<NotificationListItem id="itemCaja" title="{i18n>label_box}: {ConsecCaja} | {i18n>label_pedido}: {Pedido}" description="{i18n>label_ump}: {Ump}" showCloseButton="false"
+								priority="{path:'Cerrada', formatter: '.formatter.cajaCerrada'}" press="onListItemPress" authorPicture="sap-icon://product"/>
+							<!--</NotificationListGroup>-->
+						</List>
+					</semantic:content>
+				</semantic:SemanticPage>
+				<footer>
+					<Bar class="sapContrast sapContrastPlus" id="bar0">
+						<contentMiddle>
+							<Button xmlns="sap.m" id="button0" icon="sap-icon://synchronize" press="recargarDatos"/>
+						</contentMiddle>
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button1"
+								icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'MenuPrincipal'\}\}\}"/>
+						</contentLeft>
+					</Bar>
+				</footer>
+				<!--Botón para navegar a lo que sería nueva caja (siempre con actualizar caja) desde la lista de cajas-->
+				<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+					id="buttonVisualizarValvula" icon="sap-icon://arrow-left" press="action"
+					action:wiring="\{'press':\{'navigation':\{'routeName':'VisualizaCajaValvula'\}\}\}"/>
+				<!--Botón para navegar a lo que sería nueva caja SAT (siempre con actualizar caja) desde la lista de cajas-->
+				<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+					id="buttonVisualizarSAT" icon="sap-icon://arrow-left" press="action"
+					action:wiring="\{'press':\{'navigation':\{'routeName':'VisualizarCajaSAT'\}\}\}"/>
+				<!--Botón para navegar a lo que sería visualizar caja (siempre con actualizar caja) desde la lista de cajas-->
+				<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="buttonGoValvulas"
+					icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaValvula'\}\}\}"/>
+				<!--Botón para navegar a lo que sería visualizar caja (siempre con actualizar caja) desde la lista de cajas-->
+				<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="buttonGoSAT"
+					icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaSAT'\}\}\}"/>
+				<content/>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

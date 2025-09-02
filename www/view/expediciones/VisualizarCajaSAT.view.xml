@@ -1,0 +1,102 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	xmlns:html="http://www.w3.org/1999/xhtml" controllerName="SAT.controller.expediciones.VisualizarCajaSAT">
+	<App>
+		<pages>
+			<Page showHeader="false">
+				<semantic:SemanticPage id="detailPage" busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
+					<semantic:titleHeading>
+						<Title id="titulo" xmlns="sap.m" text="{i18n>label_ver_caja}" level="H2" textAlign="Center" width="100%"/>
+					</semantic:titleHeading>
+					<semantic:headerContent>
+
+
+						<HBox>
+						<VBox class="sapUiSmallMarginEnd" >
+							<HBox width="60%">
+								<Label text="{i18n>label_box}: " width="100%" id="label0" design="Bold" class="sapUiSmallMarginEnd" />
+							</HBox>
+							<HBox width="60%">
+								<Label text="{i18n>label_ump_caja}: " width="100%" id="label1" design="Bold" class="sapUiSmallMarginEnd" />
+							</HBox>
+							<HBox width="40%">
+								<Label text="{i18n>label_pedido}:" width="100%" id="label2" design="Bold" class="sapUiSmallMarginEnd" />
+							</HBox>
+							<HBox width="60%">
+								<Label text="{i18n>label_entrega}:" width="100%" id="label3" class="sapUiSmallMarginEnd"/>
+							</HBox>
+							<HBox width="40%">
+								<Label xmlns="sap.m" text="{i18n>label_dimension}:" width="100%" id="label4" class="sapUiSmallMarginEnd"/>
+							</HBox>
+							<HBox width="40%">
+								<Label text="{i18n>label_transporte}:" width="100%" id="label5" class="sapUiSmallMarginEnd"/>
+							</HBox>
+							<HBox width="60%">
+								<Label text="{i18n>label_ubicacion}:" width="100%" id="label6" class="sapUiSmallMarginEnd"/>
+							</HBox>
+							<HBox width="40%">
+								<Label text="{i18n>label_destino}:" width="100%" id="label7" class="sapUiSmallMarginEnd" />
+							</HBox>
+						</VBox>
+						<VBox alignContent="End">
+							<HBox width="60%">
+								<Label text="12345676" width="100%" id="labelConsecCajaSat" design="Bold"/>
+							</HBox>
+							<HBox width="60%">
+								<Label text="12345676" width="100%" id="labelCajaSat" design="Bold"/>
+							</HBox>
+							<HBox width="40%">
+								<Label text="123456789" width="100%" id="labelPedidoSat" design="Bold"/>
+							</HBox>
+							<HBox width="60%">
+								<Label text="350000079" width="100%" id="labelEntregaSat"/>
+							</HBox>
+							<HBox width="40%">
+								<Label xmlns="sap.m" text="230x115x115" width="100%" id="labelDimensionSat"/>
+							</HBox>
+							<HBox width="40%">
+								<Label text="Aéreo" width="100%" id="labelTransporteSat"/>
+							</HBox>
+							<HBox width="60%">
+								<Label text="1235467" width="100%" wrapping="true" id="labelUbicacionSat"/>
+							</HBox>
+							<HBox width="40%">
+								<Label text="ARAMCO" wrapping="true" WrappingType="Hyphenated" width="230%" id="labelDestinoSat"/>
+							</HBox>
+						</VBox>
+					</HBox>		
+
+
+					</semantic:headerContent>
+					<semantic:content>
+						<List xmlns="sap.m" id="listaItems" items="{path: '/results'}">
+							<!--<NotificationListGroup title="{title}" datetime="{Cantidad}" showCloseButton="{showCloseButton}" authorPicture="{authorPicture}"-->
+							<!--	close="{onGroupClose}">-->
+							<NotificationListItem title="Kit: {Kit}" description="{i18n>label_box} SAT: {UmpInt} {i18n>label_peso}: {PesoDos}" showCloseButton="false" priority="{priority}"
+								close="desembalarComponente"/>
+							<!--</NotificationListGroup>-->
+						</List>
+					</semantic:content>
+				</semantic:SemanticPage>
+				<footer>
+					<Bar class="sapContrast sapContrastPlus" id="bar0">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0" 
+							icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajas'\}\}\}"/> 						    
+						</contentLeft>
+						<contentMiddle>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button1"
+								icon="sap-icon://background" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'imageGalleryVerSat'\}\}\}"/>
+						</contentMiddle>
+						<contentRight>
+							<Button visible="false" xmlns="sap.m" id="button2" icon="sap-icon://print"/>
+						</contentRight>
+					</Bar>
+				</footer>
+				<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="volverListaCajas"
+						icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajas'\}\}\}"/>
+			    <!--<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="volverListaCajas1"
+					icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'MenuPrincipal'\}\}\}"/> -->
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

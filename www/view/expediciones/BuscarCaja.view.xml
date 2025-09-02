@@ -1,0 +1,65 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml"
+		  controllerName="SAT.controller.expediciones.BuscarCaja">
+	<App>
+		<pages>
+			<Page title="{i18n>label_busca_caja}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<VBox id="manualScanBox" width="100%"  backgroundDesign="Solid" height="100%" visible="true">
+						<items>
+							<List>
+								<InputListItem label="{i18n>label_pedido}">
+									<Input width="200px" type="Number" xmlns="sap.m" id="inputPedido"/>
+								</InputListItem>
+								<InputListItem label="{i18n>label_posicion}">
+									<Input width="200px" type="Number" xmlns="sap.m" id="inputPosicion"/>
+								</InputListItem>
+								<InputListItem label="{i18n>label_valvula}">
+									<Input width="200px" type="Number" xmlns="sap.m" id="inputValvula"/>
+								</InputListItem>
+								<InputListItem label="{i18n>label_entrega}">
+									<Input width="200px" type="Number" xmlns="sap.m" id="inputEntrega"/>
+								</InputListItem>
+								<InputListItem label="{i18n>label_ump}">
+									<Input width="200px" type="Number" xmlns="sap.m" id="inputUmp"/>
+								</InputListItem>
+							</List>
+							<!-- <HBox width="100%" id="hbox6" alignContent="Center" alignItems="Center">
+                                <items>
+                                    <HBox width="100%" id="hbox5_1563870224419" justifyContent="Center">
+                                        <items>
+                                            <Button class="sapuiSmallMarginTop" xmlns="sap.m" text="Escanear" id="button3" icon="sap-icon://camera" width="100%"/>
+                                        </items>
+                                    </HBox>
+                                </items>
+                            </HBox> -->
+							<!-- <Button xmlns="sap.m" text="Aceptar" id="buttonAccept" icon="sap-icon://accept" press="buscarCaja"/> -->
+							<Button xmlns="sap.m" text="{i18n>label_accept}" id="botonLista" icon="sap-icon://accept" press="action" visible="false"
+									xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+									action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajas'\}\}\}"/>
+						<HBox class="sapUiMediumMarginTop" justifyContent="Center" alignItems="Center" alignContent="Center" width="100%">
+	                        	<Button text="{i18n>label_accept}" width="12rem" press="buscarCaja" xmlns="sap.m" id="buttonAccept" icon="sap-icon://accept"></Button>
+	                        </HBox>		
+						</items>
+					</VBox>
+				</content>
+				<footer>
+					<Bar class="sapContrast sapContrastPlus" id="bar0">
+						<contentLeft>
+<!--							<Button xmlns="sap.m"  id="buttonCancelarBusqueda" icon="sap-icon://arrow-left" press="action"-->
+<!--									xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"-->
+<!--									action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajas'\}\}\}"/>-->
+							<Button xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns="sap.m" id="buttonCancelarBusqueda"
+									icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'MenuPrincipal'\}\}\}"/>
+						</contentLeft>
+						<contentMiddle>
+						</contentMiddle>
+						<contentRight>
+							<Button xmlns="sap.m" visible="true"  text="{i18n>label_scan}" id="buttonEscanear" press="button_scanPress" icon="sap-icon://bar-code"/>
+							<Button xmlns="sap.m" visible="false"  id="button_manualScan" press="button_scanPress" icon="sap-icon://edit"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

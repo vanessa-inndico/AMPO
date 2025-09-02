@@ -1,0 +1,112 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:l="sap.ui.layout"
+		  controllerName="SAT.controller.expediciones.ElegirCaja">
+	<App>
+		<pages>
+			<Page title="{i18n>label_elegir_mat_emabalaje}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<VBox id="manualScanBox" width="100%"  backgroundDesign="Solid" height="100%" visible="false">
+						<items>
+							<VBox width="100%" direction="Column" id="vbox0">
+								<items>
+									<RadioButton xmlns="sap.m" select="habilitarElementos" groupName="GroupA" text="{i18n>label_select_box}"
+												 id="buttonEscanearMaterial" selected="true"/>
+									<VBox width="100%" id="vbox2" justifyContent="Center" alignItems="Center">
+										<items>
+											<Input xmlns="sap.m" id="inputCaja" maxLength="15" type="Number" width="100%" submit="cambioCaja"/>
+										</items>
+									</VBox>
+									<!--<VBox width="80%" direction="Column" id="vbox3" alignItems="Center">-->
+									<!--	<items>-->
+									<!--		<Button xmlns="sap.m" text="Escanear" id="buttonEscanear" width="180%"/>-->
+									<!--	</items>-->
+									<!--</VBox>-->
+									<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="Button" id="botton_goValvulas"
+											visible="false" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'EscanerInterior'\}\}\}"/>
+									<!--<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="Button" id="button_goSAT" visible="false" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaSAT'\}\}\}"/>-->
+									<sap.ui.layout:ResponsiveSplitter xmlns:sap.ui.layout="sap.ui.layout" defaultPane="__pane0" id="splitter0"/>
+								</items>
+							</VBox>
+							<VBox width="100%" direction="Column" id="vbox1">
+								<items>
+									<RadioButton xmlns="sap.m" select="habilitarElementosProveedor" groupName="GroupA" text="{i18n>label_emabaldo_prov}" id="buttonProveedor"/>
+								</items>
+							</VBox>
+							<HBox width="100%" id="hbox0" justifyContent="Center">
+								<items>
+									<ComboBox enabled="false" items="{ path: '/CajaNueva/Proveedoresvector', sorter: { path: 'Embalador' } }" id="comboBox_proveedor">
+										<core:Item key="{Proveedor}" text="{Embalador}"/>
+									</ComboBox>
+								</items>
+							</HBox>
+	                        <!-- New requirement Generic Box LxAxA -->
+	                        <VBox width="100%" direction="Column" id="vbox4">
+								<items>
+									<RadioButton xmlns="sap.m" select="habilitarCajaGenerica" groupName="GroupA" text="{i18n>label_caja_generica}" id="buttonGenerica"/>
+								</items>
+							</VBox>
+							<HBox width="100%" id="hbox2" justifyContent="Center">
+								<items>
+									<HBox width="100%" id="hbox4" justifyContent="Center">
+										<VBox width="25%" alignItems="Center">
+										<Label text="{i18n>label_longitud_caja_generica}" labelFor="longInput"/>
+											<Input enabled="false"
+												id="longInput"
+												valueLiveUpdate="true"
+												class="sapUiSmallMarginEnd"
+												type="Number"
+												showSuggestion="false" 
+												value="{path: '/PropiedadesCaja/valueLong', constraints:{minimum:0}}">
+											</Input>
+										</VBox>
+										<VBox width="25%" alignItems="Center">
+										<Label text="{i18n>label_ancho_caja_generica}" labelFor="widthInput"/>
+											<Input enabled="false"
+												id="widthInput"
+												valueLiveUpdate="true"
+												class="sapUiSmallMarginEnd"
+												type="Number"
+												showSuggestion="false" 
+												value="{path: '/PropiedadesCaja/valueWidth',  constraints:{minimum:0}}">
+											</Input>
+										</VBox>
+										<VBox width="25%" alignItems="Center">
+										<Label text="{i18n>label_alto_caja_generica}" labelFor="tallInput"/>
+											<Input enabled="false"
+												id="tallInput"
+												valueLiveUpdate="true"
+												class="sapUiSmallMarginEnd"
+												type="Number"
+												showSuggestion="false" 
+												value="{path: '/PropiedadesCaja/valueTall', constraints:{minimum:0}}">
+											</Input>
+										</VBox>
+									</HBox>
+								</items>
+							</HBox>
+							<!-- Fin Caja Generica -->
+							 <HBox class="sapUiMediumMarginTop" justifyContent="Center" alignItems="Center" alignContent="Center" width="100%">
+	                        	<Button text="{i18n>label_accept}" width="12rem" press="nuevoMaterial" xmlns="sap.m" id="button_material" icon="sap-icon://accept" ></Button>
+	                        </HBox>		
+                        </items>
+
+					</VBox>
+				</content>
+				<footer>
+					<Bar id="bar0">
+						<contentRight>
+							<Button xmlns="sap.m" visible="false"  text="{i18n>label_scan}" id="buttonEscanear" press="button_scanPress" icon="sap-icon://bar-code"/>
+							<Button xmlns="sap.m" visible="true"  id="button_manualScan" press="button_scanPress" icon="sap-icon://edit"/>
+						</contentRight>
+						<contentMiddle>
+						</contentMiddle>
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button2" busyIndicatorSize="Auto"
+									activeIcon="sap-icon://arrow-left" icon="sap-icon://arrow-left" press="action"
+									action:wiring="\{'press':\{'navigation':\{'routeName':'MenuPrincipal'\}\}\}"/>
+						</contentLeft>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

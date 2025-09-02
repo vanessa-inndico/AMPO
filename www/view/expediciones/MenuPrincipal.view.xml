@@ -1,0 +1,92 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout"
+	controllerName="SAT.controller.expediciones.MenuPrincipal" afterRendering="onBeforeRendering">
+	<App id="idAppControl">
+		<pages>
+			<Page showFooter="true" title="{i18n>label_expediciones}" backgroundDesign="Transparent" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+
+					<l:BlockLayout>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundDesign="Transparent" class="sapUiNoContentPadding">
+								<VBox height="90px"/>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB" class="sapUiNoContentPadding sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center"  class="sapUiTinyMarginTopBottom">
+										<Title id="titleRecepcion" text="{i18n>label_nueva_caja}" level="H5" titleStyle="H3" />
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_recepcion_componentes"  icon="sap-icon://product"  type="Ghost" width="300px" press="nuevaCaja" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" />
+
+										</HBox>
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB" class="sapUiNoContentPadding sapUiTinyMarginTopBottom sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+
+										<!--BeginOf JPacheco. 15.09.2023. 23APP045: Se elimina la funcionalidad de buscar cajas abiertas y directamente se propone la pantalla de filtros-->
+
+										<!-- <Title id="titleNuevaCaja" text="{i18n>label_listado_cajas}" level="H5" titleStyle="H3" />
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_nuevaCaja"    icon="sap-icon://multiselect-none" width="300px"  type="Ghost" press="listadoCajas" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" />
+
+										</HBox> -->
+
+										<Title id="titleBuscarCaja" text="{i18n>label_busca_caja}" level="H5" titleStyle="H3" />
+										<HBox width="90%" justifyContent="Center">
+											<Button xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button_BuscarCaja" icon="sap-icon://search"  width="300px" type="Ghost" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'BuscarCaja'\}\}\}"/>
+										</HBox>
+										<!--EndOf JPacheco. 15.09.2023. 23APP045: Se elimina la funcionalidad de buscar cajas abiertas y directamente se propone la pantalla de filtros-->
+
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+					</l:BlockLayout>
+
+
+
+
+
+					<!-- <l:VerticalLayout class="sapUiContentPadding" width="100%">
+						<l:content>
+							<Label text="Nueva Caja:" labelFor="InputNoEdit" design="Bold"/>
+							<Button width="100%" text="Nueva Caja" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+								 id="button_recepcion_componentes" icon="sap-icon://product"
+								type="Emphasized" press="nuevaCaja"/>
+							<Label text="Ir a Listado de Cajas:" labelFor="InputDisabled" design="Bold"/>
+							<Button width="100%" text="Listado de Cajas" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+								  
+								type="Emphasized"/>
+							<!<Input visible="false" id="usuario" placeholder="Usuario..."/>-->
+						<!-- </l:content>
+					</l:VerticalLayout> --> 
+
+
+					<Button xmlns="sap.m" id="button_goElegirCaja" visible="false" press="action"
+						xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+						action:wiring="\{'press':\{'navigation':\{'routeName':'ElegirCaja'\}\}\}"/>
+					<Button xmlns="sap.m" id="button_goReporteCajas" visible="false" press="action"
+						xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+						action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajas'\}\}\}"/>
+				</content>
+				<headerContent>
+					<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="botonAjustes"
+						icon="sap-icon://action-settings" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Ajustes'\}\}\}"/>
+				</headerContent>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Home'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0_toHome" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Home'\}\}\}"/>
+						</contentLeft>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

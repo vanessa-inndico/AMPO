@@ -1,0 +1,38 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+		  xmlns:html="http://www.w3.org/1999/xhtml" controllerName="SAT.controller.sat.EscanearNuevaCaja"  beforeRendering="onBeforeRendering">
+	<App>
+		<pages>
+			<Page title="{i18n>sat_EscanearNuevaCaja_title}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<VBox id="manualScanBox" width="100%"  backgroundDesign="Solid" height="100%" visible="false">
+					<items>
+						<VBox class="sapUiSmallMargin">
+							<f:SimpleForm id="SimpleFormDisplay354">
+								<f:content>
+									<Label text="{i18n>sat_EscanearNuevaCaja_ump}" id="labelNuevaCaja"></Label>
+									<Input  id="Input_of_UMp" width="100%" liveChange="handleLiveChange"  type="Number" />
+								</f:content>
+							</f:SimpleForm>
+						</VBox>
+
+						<HBox class="sapUiMediumMarginTop" justifyContent="Center" alignItems="Center" alignContent="Center" width="100%">
+							<Button text="{i18n>sat_EscanearNuevaCaja_Aceptar}" width="12rem" press="scanWithoutSkandit"  id="button_escanear" icon="sap-icon://accept"></Button>
+						</HBox>
+					</items>
+				</VBox>
+				<footer>
+					<Bar id="bar0">
+						<contentLeft>
+							<Button  xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button_nav_back" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Initial'\}\}\}"/>
+						</contentLeft>
+						<contentRight>
+							<Button  id="buttonToIntroducirPeso" visible="false" icon="sap-icon://open-command-field" press="action" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" action:wiring="\{'press':\{'navigation':\{'routeName':'introducir_peso'\}\}\}"/>
+							<Button  visible="false"  id="button_scanditScan" press="button_scanPress" icon="sap-icon://bar-code"/>
+							<Button  visible="true"  id="button_manualScan" press="button_scanPress" icon="sap-icon://edit"/>
+
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

@@ -1,0 +1,60 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml"
+	beforeRendering="onBeforeRendering" controllerName="SAT.controller.expediciones.PesoValvula">
+	<App>
+		<pages>
+			<Page title="{i18n>label_introd_peso}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<VBox alignContent="Center" alignItems="Center" justifyContent="Center" height="100%" width="100%">
+						<VBox alignContent="Center" alignItems="Center" width="70%" fitContainer="true" height="100%" justifyContent="SpaceAround">
+							<List id="idTable" items="{ path: '/modelData' }" width="" sticky="ColumnHeaders" backgroundDesign="Transparent">
+								<CustomListItem>
+									<VBox alignItems="Center">
+										<VBox class="sapUiSmallMarginEnd" alignContent="Start" alignItems="Start">
+											<FormattedText htmlText="&lt;strong&gt;{i18n>label_introd_peso}&lt;/strong&gt;"/>
+										</VBox>
+										<HBox alignContent="Center" alignItems="Center" justifyContent="Center" displayInline="true">
+											<HBox alignContent="Start" alignItems="Start" width="55%" justifyContent="Center">
+<!--												<StepInput value="{value}" id="input_pesoValvula" displayValuePrecision="2" min="{min}" max="{max}" width="{width}"-->
+<!--													step="0.1" largerStep="{largerStep}" stepMode="{stepMode}" valueState="{valueState}" enabled="{enabled}" editable="{editable}"-->
+<!--													description="{description}" fieldWidth="{fieldWidth}" textAlign="{textAlign}" validationMode="{validationMode}" change="onChange"/>-->
+												<Input	value="{value}"
+														change="onChange"
+														id="input_pesoValvula"
+														type="Number"
+														placeholder="0"
+														ariaLabelledBy="InputNumberLabel"/>
+											</HBox>
+											<HBox alignContent="End" alignItems="End" width="25%" justifyContent="Center">
+												<FormattedText htmlText="&lt;strong&gt; Kg&lt;/strong&gt;"/>
+											</HBox>
+										</HBox>
+										<VBox class="sapUiSmallMarginEnd" alignContent="End" alignItems="End" width="40%" justifyContent="SpaceAround">
+											<items><Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="OK" id="button0_ok" width="250%"
+												type="Emphasized" press="publicarNuevoPeso"/>
+											</items>
+										</VBox>
+									</VBox>
+								</CustomListItem>
+							</List>
+							<Button xmlns="sap.m" text="Button" id="button_goValvulasDePeso" visible="false" press="action"
+								xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+								action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaValvula'\}\}\}"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button_ElegirCaja" visible="false"
+								press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'ElegirCaja'\}\}\}"/>
+							<items/>
+						</VBox>
+						<items/>
+					</VBox>
+				</content>
+				<footer>
+					<Bar xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="bar0" validateFieldGroup="action"
+						action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Initial'\}\}\}">
+						<contentLeft>
+							<Button xmlns="sap.m" id="buttonVueltaDePeso" icon="sap-icon://arrow-left" press="comprobarVueltaDePeso"/>
+						</contentLeft>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

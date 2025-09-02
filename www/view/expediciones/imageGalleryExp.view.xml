@@ -1,0 +1,62 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="SAT.controller.expediciones.imageGalleryExp">
+	<App>
+		<pages>
+			<Page title="{i18n>label_gallery}">
+				<content>
+					<!--<HBox alignContent="Center" alignItems="Center" justifyContent="Center" class="sapUiSmallMargin">-->
+					<Panel id="panel" width="auto" class="sapUiSmallMargin" backgroundDesign="Transparent" busy="{= ${/busyIndicatorVisible}}">
+						<List id="list" items="{path: '/imagenes'}" mode="MultiSelect" includeItemInSelection="true" noDataText="{i18n>label_no_photos}" backgroundDesign="Transparent" growing="true" class="sapUiSmallPadding" showSeparators="All">
+							<CustomListItem>
+								<!--<core:Icon size="5rem" src="{imageUrl}" class="sapUiSmallMarginBegin sapUiSmallMarginTopBottom"/>-->
+								<VBox alignItems="Center">
+									<Image width="10em" src="{imageUrl}" id="image1">
+										<detailBox>
+											<LightBox>
+												<LightBoxItem imageSrc="{imageUrl}" alt="image1" title="{description}" subtitle="{description}"/>
+											</LightBox>
+										</detailBox>
+										<layoutData>
+											<FlexItemData growFactor="1" shrinkFactor="0"/>
+										</layoutData>
+									</Image>
+									<Title xmlns="sap.m" text="{description}"/>
+									<items/>
+								</VBox>
+							</CustomListItem>
+						</List>
+					</Panel>
+					<!--</HBox>-->
+				</content>
+				<!-- <headerContent>
+					<Button xmlns="sap.m" id="button_camera" icon="sap-icon://camera" press="openCamera"/>
+				</headerContent> -->
+				<footer>
+					<Bar id="bar0">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0_1551882770028" enabled="false" icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaValvula'\}\}\}"/>
+						</contentLeft>
+						<contentRight>
+							<Button xmlns="sap.m" id="button_camera" enabled="false" icon="sap-icon://camera" press="openCamera"/>
+							
+						</contentRight>
+						<contentMiddle>
+
+							<Button xmlns="sap.m" id="button_delete_all_checked" enabled="false" icon="sap-icon://delete" press="popUpDeleteImg"/>
+							
+						</contentMiddle>
+						<!-- <contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0_1551882770028" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaValvula'\}\}\}"/>
+						</contentLeft>
+						<contentRight>
+							<Button xmlns="sap.m" id="button_camera" icon="sap-icon://camera" press="openCamera"/>
+						</contentRight>
+						<contentMiddle>
+							<Button xmlns="sap.m" id="button_delete_all_checked" icon="sap-icon://delete" press="popUpDeleteImg"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button_TRIKI" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Datos_Componente'\}\}\}" enabled="false"/>
+						</contentMiddle> -->
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

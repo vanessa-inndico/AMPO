@@ -1,0 +1,51 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:f="sap.ui.layout.form" xmlns:l="sap.ui.layout"
+		  controllerName="SAT.controller.expediciones.EscanerInterior">
+	<App>
+		<pages>
+			<Page title="{i18n>label_insert_inside_element}" 	id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<VBox id="manualScanBox" width="100%"  backgroundDesign="Solid" height="100%" visible="false">
+						<items>
+							<VBox class="sapUiSmallMargin">
+								<f:SimpleForm id="SimpleFormDisplay354">
+									<f:content>
+										<Label text="{i18n>label_inside_element} " id="labelNuevaCaja"></Label>
+										<Input xmlns="sap.m" id="input_codigoQR" width="100%" submit="obtenerUmpInterior" 	type="Number" />
+										<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="Button"
+												id="button_goSAT" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaSAT'\}\}\}"/>
+										<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="Button"
+												id="button_goNuevaValvula" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaValvula'\}\}\}"/>
+										<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="Button"
+												id="botton_goValvulas" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'PesoValvula'\}\}\}"/>
+									</f:content>
+								</f:SimpleForm>
+							</VBox>
+
+						<HBox class="sapUiMediumMarginTop" justifyContent="Center" alignItems="Center" alignContent="Center" width="100%">
+	                        	<Button text="{i18n>label_accept}" width="12rem" press="obtenerUmpInterior" xmlns="sap.m" id="button_umpInterior" icon="sap-icon://accept"></Button>
+	                        </HBox>		
+                        </items>
+
+							
+					</VBox>
+				</content>
+				<footer>
+					<Bar class=" sapContrast sapContrastPlus" id="bar0">
+						<contentRight>
+							<Button xmlns="sap.m" visible="false"  text="{i18n>label_scan}" id="buttonEscanear" press="button_scanPress" icon="sap-icon://bar-code"/>
+							<Button xmlns="sap.m" visible="true"  id="button_manualScan" press="button_scanPress" icon="sap-icon://edit"/>
+						</contentRight>
+						<contentLeft>
+							<Button xmlns="sap.m"  icon="sap-icon://arrow-left"
+									press="comprobarVueltaEscaner" />
+							<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="buttonElegirCaja"
+									icon="sap-icon://arrow-left" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'ElegirCaja'\}\}\}"/>
+						</contentLeft>
+						<contentMiddle>
+						</contentMiddle>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

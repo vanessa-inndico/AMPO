@@ -1,0 +1,35 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml"
+	controllerName="SAT.controller.produccion.AjustesPro">
+	<App>
+		<pages>
+			<Page title="{i18n>label_settings}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<List>
+					<InputListItem label="{i18n>sat_AjustesSat_idioma}">
+						<Select forceSelection="false" id="SelectIdiomas" change="lenguageChange"  items="{path: '/Idiomas'}">
+							<core:Item key="{clave}" text="{idioma}({clave})"/>
+						</Select>
+					</InputListItem>
+					<!--<InputListItem label="Maquina:">
+						<Select forceSelection="false" selectedKey="DES" id="SelectMaquina" items="{path: '/Maquinas'}">
+							<core:Item key="{clave}" text="{maquina}({clave})"/>
+						</Select>
+					</InputListItem>-->
+					<InputListItem label="{i18n>sat_AjustesSat_socio}">
+						<Input  xmlns="sap.m" type="Number" id="input_user_number" placeholder="{i18n>settings_placeholder_member}" required="true" />
+					</InputListItem>
+				</List>
+				<content/>
+				<footer>
+					<Bar id="bar0">
+						<contentMiddle>
+							<Button xmlns="sap.m" id="navegarInicio" icon="sap-icon://sys-back" press="comprobarUsuario" />
+							<Button visible="false" xmlns="sap.m" id="okAjustes" icon="sap-icon://sys-back" press="action"
+								xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+								action:wiring="\{'press':\{'navigation':\{'routeName':'Inicial'\}\}\}"/>
+						</contentMiddle>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

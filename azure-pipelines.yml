@@ -1,0 +1,100 @@
+variables:
+  - group: keyStore
+ 
+trigger:
+  - dev-changes
+ 
+pool:
+  vmImage: 'ubuntu-latest'
+ 
+jobs:
+  - job: BuildCordovaApp
+    displayName: "Compilar aplicación Cordova"
+    steps:
+      # 1. Instalar JDK 8
+      - task: JavaToolInstaller@0
+        inputs:
+          versionSpec: '8'
+          jdkArchitectureOption: 'x64'
+          jdkSourceOption: 'PreInstalled'
+        displayName: 'Instalar JDK 8'
+ 
+      # 2. Instalar Node.js y Cordova CLI
+      - task: UseNode@1
+        inputs:
+          version: '10.x'
+        displayName: 'Instalar Node.js'
+ 
+      - script: |
+          npm install -g cordova@8.0.0
+        displayName: 'Instalar Cordova CLI'
+ 
+      # 3. Instalar Android SDK y herramientas necesarias
+      - script: |
+          mkdir -p $HOME/android/cmdline-tools
+          wget https://dl.google.com/android/repository/commandlinetools-linux-7583922_latest.zip -O cmdline-tools.zip
+          unzip cmdline-tools.zip -d $HOME/android/cmdline-tools
+          export ANDROID_HOME=$HOME/android
+          export PATH=$ANDROID_HOME/cmdline-tools/cmdline-tools/bin:$ANDROID_HOME/platform-tools:$PATH
+          yes | $ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager --licenses
+          $ANDROID_HOME/cmdline-tools/cmdline-tools/bin/sdkmanager "platform-tools" "platforms;android-28" "build-tools;30.0.3"
+        displayName: 'Configurar Android SDK'
+ 
+      # 4. Instalar Gradle
+      - script: |
+          wget https://services.gradle.org/distributions/gradle-4.10.3-bin.zip
+          unzip gradle-4.10.3-bin.zip -d $HOME/gradle
+          export GRADLE_HOME=$HOME/gradle/gradle-4.10.3
+          export PATH=$GRADLE_HOME/bin:$PATH
+        displayName: 'Instalar Gradle'
+ 
+      # 5. Configurar el directorio de trabajo
+      - checkout: self
+        displayName: 'Obtener el código fuente'
+ 
+      # 6. Instalar dependencias del proyecto
+      - script: |
+          npm install
+        displayName: 'Instalar dependencias del proyecto Cordova'
+ 
+      # 7. Compilar el proyecto Cordova usando Gradle
+      - script: |  
+          cordova clean android
+          cordova build android
+        displayName: 'Compilar la aplicación Cordova'
+ 
+      # 8. Renombrar el APK
+      - script: |
+          mv platforms/android/app/build/outputs/apk/debug/app-debug.apk platforms/android/app/build/outputs/apk/debug/fioriAmpov1.7.0.apk
+        displayName: 'Renombrar APK'
+  
+      # 9. Copiar el APK al directorio de artefactos
+      - task: CopyFiles@2
+        inputs:
+          SourceFolder: 'platforms/android/app/build/outputs/apk/debug'
+          Contents: 'fioriAmpov1.7.0.apk'
+          TargetFolder: '$(Build.ArtifactStagingDirectory)'
+        displayName: 'Copiar APK'
+
+      # 12. Publicar el APK firmado como artefacto
+      - task: PublishBuildArtifacts@1
+        inputs:
+          PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+          ArtifactName: 'apk-ampo'
+        displayName: 'Publicar APK firmado'
+ 
+      # 13. Subir el APK a otra rama
+      - script: |
+          git config --global user.email "vanessa.fernandez@idom.com"
+          git config --global user.name "Vanessa Fernández Álvarez"
+          git remote set-url origin https://$(System.AccessToken)@idom.visualstudio.com/AMPO%20QR/_git/AMPO%20QR
+          git fetch
+          git checkout feat/test-ftp
+          git pull --rebase origin feat/test-ftp
+          cp platforms/android/app/build/outputs/apk/release/app-release.apk .
+          git add app-release.apk
+          git commit -m "Añadir APK generado en pipeline $(Build.BuildId)"
+          git push origin feat/test-ftp
+        env:
+          SYSTEM_ACCESSTOKEN: $(System.AccessToken)
+        displayName: 'Subir APK a la rama feat/test-ftp'

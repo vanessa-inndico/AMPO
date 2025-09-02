@@ -1,0 +1,60 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="SAT.controller.sat.ModificarDatosCaja"
+	xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page title="{i18n>sat_ModificarDatosCaja_title}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<List>
+						<InputListItem label="{i18n>sat_ModificarDatosCaja_caja}">
+							<Label id="codCajaLabel" text=""/>
+						</InputListItem>
+						<InputListItem label="{i18n>sat_ModificarDatosCaja_peso}">
+							<HBox alignContent="Center" alignItems="Center" justifyContent="End" displayInline="true">
+								<HBox alignContent="End" alignItems="End" width="35%" justifyContent="End">
+									<StepInput  value="{value}" displayValuePrecision="{displayValuePrecision}" min="{min}" max="{max}" width="{width}" step="{step}" largerStep="{largerStep}" stepMode="{stepMode}" valueState="{valueState}" enabled="{enabled}" editable="{editable}" description="{description}" fieldWidth="{fieldWidth}" textAlign="{textAlign}" validationMode="{validationMode}" change="onChange"/>
+								</HBox>
+								<HBox alignContent="Center" alignItems="Center" width="10%" justifyContent="Center">
+									<Label text=" Kg" wrapping="true" textAlign="Center"/>
+								</HBox>
+							</HBox>
+						</InputListItem>
+						<InputListItem label="{i18n>sat_ModificarDatosCaja_pendiente}">
+							<content>
+								<CheckBox xmlns="sap.m" selected="false" id="box_pendienteCheck" select="onPendienteCheckChange"/>
+							</content>
+						</InputListItem>
+<!--						<InputListItem label="Motivo: ">-->
+<!--							<content>-->
+<!--								<Button id="button_texto_libreMotivo" icon="sap-icon://write-new-document" press="insertDialogMotivo"/>-->
+<!--							</content>-->
+<!--						</InputListItem>-->
+						<InputListItem label="{i18n>sat_ModificarDatosCaja_motivo}">
+						<Label id="motivoLabel" text=""/>
+					</InputListItem>
+
+					</List>
+					<InputListItem label="{i18n>sat_ModificarDatosCaja_observaciones}">
+						<Button id="button_texto_libre" icon="sap-icon://write-new-document" press="insertDialog"/>
+					</InputListItem>
+				</content>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Initial'\}\}\}"
+						xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0_1551882770028"
+								icon="sap-icon://close-command-field" press="salirSinGuardar"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="button_TRIKI"
+								icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajasSat'\}\}\}"/>
+						</contentLeft>
+						<contentMiddle>
+							<Button xmlns="sap.m" id="button_img" icon="sap-icon://background"/>
+						</contentMiddle>
+						<contentRight>
+							<Button xmlns="sap.m" id="button_CerrarCajaSat" icon="sap-icon://save" press="popUpSave"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

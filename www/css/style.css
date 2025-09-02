@@ -1,0 +1,12 @@
+/* Enter your custom styles here */
+
+.YourClassName label {
+   white-space: normal;
+   line-height: normal;
+   vertical-align: middle;
+},
+
+.fondoGris {
+    background: rgba(167, 163, 163, 0.8);
+    ;
+}

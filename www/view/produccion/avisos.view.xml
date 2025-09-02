@@ -1,0 +1,115 @@
+<mvc:View xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:tnt="sap.tnt" xmlns:vbm="sap.ui.vbm"
+	xmlns:layout="sap.ui.layout" xmlns:c="sap.ui.core" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc"
+	xmlns:html="http://www.w3.org/1999/xhtml" afterRendering="onBeforeRendering" controllerName="SAT.controller.produccion.avisos">
+	<App>
+		<pages>
+			<Page id="PaginaAvisos" title="{/Aviso}">
+				<content>
+					<Button xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="botonescondidoAPrincipio"
+						icon="sap-icon://reset" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Inicial'\}\}\}"/>
+					<!--<Button xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="bttnok" text="OK" type="Accept" press="action"
+						visible="false" action:wiring="\{'press':\{'navigation':\{'routeName':'NotificarOF'\}\}\}"></Button>-->
+					<List>
+						<InputListItem label="QR:">
+							<Label id="codigoQr"/>
+						</InputListItem>
+						<InputListItem label="{i18n>label_of}:">
+							<Label id="codigoOf"/>
+						</InputListItem>
+						<InputListItem label="{i18n>label_po}:">
+							<Label id="numeroYDescOperacion"/>
+						</InputListItem>
+					</List>
+					<Table items="{path: '/Avisos/results/0/Notificaciones/results'}" id="table" inset="false" alternateRowColors="true" sticky="ColumnHeaders"
+						width="auto">
+						<columns hAlign="Center" vAlign="Middle" autoResizable="true">
+							<Column>
+								<Text text="Nº"/>
+							</Column>
+							<Column hAlign="Begin">
+								<Text text="{i18n>label_causa}"/>
+							</Column>
+							<Column>
+								<Text text="{i18n>label_conjunto}"/>
+							</Column>
+							<Column hAlign="Center">
+								<Text text="{i18n>label_texto}"/>
+							</Column>
+						</columns>
+						<items>
+							<ColumnListItem vAlign="Middle" type="Active" press="action" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+								action:wiring="\{'press':\{'navigation':\{'routeName':'detallesNotificacion'\}\}\}">
+								<cells>
+									<!--<ObjectNumber number="{Item}"/>-->
+									<ObjectNumber number="{= parseFloat(${Item}) }"/>
+									<Text text="({Item}) {TextoCod}" tooltip="{TextoCod}"/>
+									<Text text="{DescConjunto}"/>
+									<Button icon="{path:'ItemDesc', formatter: '.formatter.iconoAvisos'}" press="showDialog"/>
+									<!--<Text text="{TextosPos/results/0/Texto}" tooltip="{[0].TextosPos.results[0].Texto}"/>-->
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+					<Table>
+						<columns>
+							<Column hAlign="Left" width="100%"/>
+						</columns>
+						<items>
+							<ColumnListItem>
+								<cells>
+									<Text text="{i18n>label_nueva_notificacion}:"/>
+								</cells>
+							</ColumnListItem>
+						</items>
+					</Table>
+					<Table id="table1" inset="false" width="auto">
+						<columns>
+							<Column hAlign="Left" width="25%"/>
+							<Column hAlign="Right" width="75%"/>
+							<!--<Column hAlign="Left" demandPopin="true"></Column>
+							<Column hAlign="Left" demandPopin="true"></Column>
+							<Column demandPopin="true" hAlign="End"></Column>-->
+						</columns>
+						<items>
+							<ColumnListItem>
+								<cells>
+									<Label text="{i18n>label_causa}" class="sapUiTinyMarginEnd"/>
+									<MultiComboBox id="MultiInspeccion" selectionChange="handleSelectionChangeMultiCausas" selectionFinish="handleSelectionFinish" width="110%"
+										items="{ path: 'ayudas>/CatDefectos/results', sorter: { path: 'GrpCodigos', descending: false, group: true } }">
+										<core:Item key="{ayudas>Codigo}seP@raDor{ayudas>GrpCodigos}" text="{ayudas>TxtCodigo}"/>
+									</MultiComboBox>
+								</cells>
+							</ColumnListItem>
+							<ColumnListItem>
+								<cells>
+									<Label text="{i18n>label_conjunto}:"/>
+									<Select width="110%" id="SelectConjuntos" forceSelection="false" items="{ path: '/Componentes/results', sorter: { path: 'DescMaterial' } }">
+										<core:Item key="{Material}" text="{DescMaterial}"/>
+									</Select>
+								</cells>
+							</ColumnListItem>
+							<ColumnListItem>
+								<cells>
+									<Label text="{i18n>label_texto}:"/>
+									<Button id="textoPos"  press="insertDialog"/>
+								</cells>
+							</ColumnListItem>
+							
+						</items>
+					</Table>
+				</content>
+				<footer>
+					<Bar id="bar0">
+						<contentLeft>
+							<Button xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="true" id="bttncancel" text="{i18n>label_cancelar}"
+								icon="sap-icon://reset" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NotificarOF'\}\}\}"/>
+						</contentLeft>
+						<contentRight>
+							<Button id="bttnguardarAviso" text="OK" icon="sap-icon://accept" press="guardarAvisoEnSap"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

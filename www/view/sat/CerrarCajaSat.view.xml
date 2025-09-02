@@ -1,0 +1,55 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" controllerName="SAT.controller.sat.CerrarCajaSat" xmlns:html="http://www.w3.org/1999/xhtml">
+	<App>
+		<pages>
+			<Page title="{i18n>sat_CerrarCaja_title}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<List>
+						<InputListItem label="{i18n>sat_CerrarCaja_listTitle}">
+							<Label id="cajaLabel" text=""/>
+						</InputListItem>
+						<InputListItem label="{i18n>sat_CerrarCaja_peso}">
+							<HBox alignItems="Center"  >
+								<StepInput id="StepInput" value="0" displayValuePrecision="2" min="0" max="150000" step="0.1" stepMode="{stepMode}" valueState="{valueState}"
+									   enabled="{enabled}" editable="{editable}" description="{description}" textAlign="{textAlign}" validationMode="{validationMode}"
+									   change="onChange" width="200px"/>
+								<Label text=" Kg" wrapping="true" textAlign="Center" class="sapUiTinyMarginBegin"/>
+							</HBox>
+						</InputListItem>
+						<InputListItem label="{i18n>sat_CerrarCaja_pendiente}">
+							<content>
+								<CheckBox xmlns="sap.m" selected="false" id="box_pendienteCheck"/>
+							</content>
+						</InputListItem>
+						<InputListItem label="{i18n>sat_CerrarCaja_motivo}">
+							<content>
+								<!--id="ComoboBox_motivo"-->
+								<Button id="button_texto_libreMotivo" icon="sap-icon://write-new-document" press="insertDialogMotivo"/>
+							</content>
+						</InputListItem>
+					</List>
+					<InputListItem label="{i18n>sat_CerrarCaja_observaciones}">
+						<Button id="button_texto_libre" icon="sap-icon://write-new-document" press="insertDialog"/>
+					</InputListItem>
+				</content>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Initial'\}\}\}"
+						 xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0_goBack"
+									icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'nueva_caja'\}\}\}"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="button_toListadoCajasSat"
+									icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajasSat'\}\}\}"/>
+						</contentLeft>
+						<contentRight>
+							<Button xmlns="sap.m" id="button_CerrarCajaSat" icon="sap-icon://product" press="popUpTerminar"/>
+						</contentRight>
+						<contentMiddle>
+<!--							<Button xmlns="sap.m" id="button_camera" icon="sap-icon://background" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'imageGallery'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"/>-->
+
+						</contentMiddle>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

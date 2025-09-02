@@ -1,0 +1,22 @@
+{
+
+	"Idiomas": [{
+		"idioma": "Español",
+		"clave": "es-ES"
+	}, {
+		"idioma": "Inglés",
+		"clave": "en-GB"
+	}
+	
+],
+	"Entornos": [{
+		"enviroment": "Desarrollo",
+		"clave": "DES"
+	}, {
+		"enviroment": "Pruebas(QAS)-100",
+		"clave": "QAS-100"
+	}, {
+		"enviroment": "Produccion",
+		"clave": "PRD"
+	}]
+}

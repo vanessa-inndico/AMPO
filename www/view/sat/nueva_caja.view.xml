@@ -1,0 +1,79 @@
+<mvc:View controllerName="SAT.controller.sat.nueva_caja" xmlns="sap.m" xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc"
+	beforeRendering="onBeforeRendering">
+	<App backgroundImage="localService/SatBack.png">
+		<pages>
+			<Page id="page" showHeader="false" backgroundDesign="Transparent"  busy="{= ${/busyIndicatorVisible}}">
+				<semantic:SemanticPage id="detailPage" busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
+					<semantic:titleHeading>
+						<Title id="nuevaCajaPageTitle" text="{i18n>sat_nueva_caja_title}" level="H2" textAlign="Center" width="100%"/>
+					</semantic:titleHeading>
+					<semantic:headerContent>
+						<HBox>
+							<HBox width="60%">
+								<ObjectAttribute title="{i18n>sat_nueva_caja_caja}" text="" id="cajaInfo"/>
+							</HBox>
+							<HBox width="40%">
+								<ObjectAttribute title="{i18n>sat_nueva_caja_Estado}" text="" id="estadoInfo"/>
+							</HBox>
+						</HBox>
+						<HBox>
+							<HBox width="60%">
+								<ObjectAttribute title="{i18n>sat_nueva_caja_Kit}" text="" id="kitInfo"/>
+
+							</HBox>
+							<HBox width="40%">
+								<ObjectAttribute title="{i18n>sat_nueva_caja_KitCompl}" text="" id="kitCompletoInfo"/>
+
+							</HBox>
+						</HBox>
+						<HBox>
+							<HBox width="60%">
+								<ObjectAttribute title="{i18n>sat_nueva_caja_Pedido}" text="" id="pedidoInfo"/>
+							</HBox>
+							<HBox width="40%">
+								<ObjectAttribute title="{i18n>sat_nueva_caja_PedidoCompl}" text="" id="pedidoCompletoInfo"/>
+							</HBox>
+						</HBox>
+
+					</semantic:headerContent>
+					<semantic:content>
+						<List id="Caja"  items="{path: '/Componentes/results'}">
+							<!--<NotificationListGroup title="{title}" datetime="{Cantidad}" showCloseButton="{showCloseButton}" authorPicture="{authorPicture}"-->
+							<!--	close="{onGroupClose}">-->
+							<NotificationListItem  title="{title}" description="{descripcion}" showCloseButton="{showCloseButton}" priority="{priority}"
+								close="desembalarComponente" press="onListItemPress" authorPicture="sap-icon://wrench"/>
+							<!--</NotificationListGroup>-->
+						</List>
+					</semantic:content>
+					<!--Semantic ShareMenu Buttons-->
+				</semantic:SemanticPage>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Initial'\}\}\}"
+						xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button id="button_toInitial" icon="sap-icon://close-command-field" press="returnAction" />
+							<Button xmlns="sap.m" id="button_TrikiToInitial" visible="false"
+									icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Initial'\}\}\}"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button_TrikiToListaCajas" visible="false"
+									icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajasSat'\}\}\}"/>
+
+						</contentLeft>
+						<contentMiddle>
+							<Button xmlns="sap.m" id="button_addComponent" icon="sap-icon://add-equipment" press="action"
+								action:wiring="\{'press':\{'navigation':\{'routeName':'EscanearAnnadirComopnenteToCaja'\}\}\}"/>
+							<Button xmlns="sap.m" id="button_camera" icon="sap-icon://background" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'imageGallery'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"/>
+						</contentMiddle>
+						<contentRight>
+							<Button xmlns="sap.m" id="button_CloseBox" icon="sap-icon://product" press="checkImgNum" />
+							<Button xmlns="sap.m" visible="false" id="button_CloseBoxTriki" icon="sap-icon://product" press="action"
+								action:wiring="\{'press':\{'navigation':\{'routeName':'CerrarCajaSat'\}\}\}"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false"
+								id="button_trikiToDatosComponente" press="action"
+								action:wiring="\{'press':\{'navigation':\{'routeName':'DatosComponenteAnnadirComopnenteToCaja'\}\}\}"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

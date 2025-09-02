@@ -1,0 +1,116 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:l="sap.ui.layout"
+	controllerName="SAT.controller.Home">
+	<App id="idAppControl" backgroundImage="localService/fondo.PNG">
+		<pages>
+			<Page backgroundDesign="Transparent" title="AMPO" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<l:BlockLayout>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundDesign="Transparent" class="sapUiNoContentPadding">
+								<VBox height="90px"/>
+							</l:BlockLayoutCell>
+
+						</l:BlockLayoutRow>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB" class="sapUiNoContentPadding sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+										<Title id="titleProduccion" text="{i18n>home_produc}" level="H5" titleStyle="H3"/>
+										<HBox width="90%" alignContent="Center" alignItems="Center" justifyContent="Center">
+											<Button id="button_produccion_triki" visible="false" icon="sap-icon://activate" type="Ghost" width="300px" press="action"
+												xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+												action:wiring="\{'press':\{'navigation':\{'routeName':'Inicial'\}\}\}"/>
+											<Button id="button_produccion" icon="sap-icon://add-equipment" type="Ghost" width="300px" press="logIn"/>
+										</HBox>
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB"
+								class="sapUiNoContentPadding sapUiTinyMarginTopBottom sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+										<Title id="titleSat" text="{i18n>home_sat}" level="H5" titleStyle="H3"/>
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_Sat_triki" visible="false" icon="sap-icon://technical-object" width="300px" type="Ghost" press="action"
+												xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+												action:wiring="\{'press':\{'navigation':\{'routeName':'Initial'\}\}\}"/>
+											<Button id="button_Sat" icon="sap-icon://technical-object" width="300px" type="Ghost" press="logIn"/>
+										</HBox>
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB" class="sapUiNoContentPadding sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+										<Title id="titleExpediciones" text="{i18n>home_expe}" level="H5" titleStyle="H3"/>
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_Expediciones_triki" visible="false" icon="sap-icon://nurse" width="300px" type="Ghost" press="action"
+												xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+												action:wiring="\{'press':\{'navigation':\{'routeName':'MenuPrincipal'\}\}\}"/>
+											<Button id="button_Expediciones" icon="sap-icon://shipping-status" width="300px" type="Ghost" press="logIn"/>
+										</HBox>
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+
+						<!--24APP019 Añadir nuevo botón para el translado de cajas-->
+					 <l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB"
+								class="sapUiNoContentPadding sapUiTinyMarginTopBottom sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+										<Title id="titleBoxRelocate" text="{i18n>home_TransCaja}" level="H5" titleStyle="H3"/>
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_BoxRelo_triki" visible="false" icon="sap-icon://nurse" width="300px" type="Ghost" press="action"
+												xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+												action:wiring="\{'press':\{'navigation':\{'routeName':'EscanearCaja'\}\}\}"/>
+											<Button id="button_Box_Relocate" icon="sap-icon://action" width="300px" type="Ghost" press="logIn"/>
+											</HBox>
+										</VBox>
+									</l:content>
+								</l:BlockLayoutCell>
+							</l:BlockLayoutRow>
+					    <!--24APP019 Añadir nuevo botón para el translado de cajas-->
+
+					</l:BlockLayout>
+					<Button id="button_AjustesGlobal_triki" visible="false" width="300px"  press="action"
+						xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+						action:wiring="\{'press':\{'navigation':\{'routeName':'AjustesGlobal'\}\}\}"/>
+				</content>
+				<!-- <headerContent>
+						<Button id="button_AjustesSat" icon="sap-icon://action-settings" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'AjustesHome'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"/>
+					</headerContent> -->
+				<customHeader>
+					<Bar>
+						<contentLeft>
+							<Button icon="sap-icon://log" press="onExitApplication"/>
+						</contentLeft>
+
+					<contentMiddle>
+						<Title text="AMPO"></Title>
+					</contentMiddle>
+					<contentRight>
+						<Button id="button_AjustesHome" icon="sap-icon://action-settings" press="action"
+							action:wiring="\{'press':\{'navigation':\{'routeName':'AjustesHome'\}\}\}"
+							xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"/>
+					</contentRight>
+				</Bar>
+			</customHeader>
+			<footer>
+				<Bar backgroundDesign="Transparent">
+					<contentMiddle>
+						<Title id="titleVersion" text="{i18n>version}" level="H5" titleStyle="H3"/>
+					</contentMiddle>
+				</Bar>
+			</footer>
+		</Page>
+	</pages>
+</App>
+</mvc:View>

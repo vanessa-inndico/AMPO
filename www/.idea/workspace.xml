@@ -1,0 +1,394 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ChangeListManager">
+    <list default="true" id="9f3bfdf2-6ba9-4d9f-866f-9a291e4b18c0" name="Default Changelist" comment="" />
+    <ignored path="$PROJECT_DIR$/.tmp/" />
+    <ignored path="$PROJECT_DIR$/temp/" />
+    <ignored path="$PROJECT_DIR$/tmp/" />
+    <option name="EXCLUDED_CONVERTED_TO_IGNORED" value="true" />
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FavoritesManager">
+    <favorites_list name="www" />
+  </component>
+  <component name="FileEditorManager">
+    <leaf SIDE_TABS_SIZE_LIMIT_KEY="300">
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/manifest.json">
+          <provider selected="true" editor-type-id="text-editor">
+            <state relative-caret-position="2125">
+              <caret line="125" column="26" selection-start-line="125" selection-start-column="26" selection-end-line="125" selection-end-column="26" />
+            </state>
+          </provider>
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/Component.js">
+          <provider selected="true" editor-type-id="text-editor" />
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="true">
+        <entry file="file://$PROJECT_DIR$/controller/sat/introducir_peso.controller.js">
+          <provider selected="true" editor-type-id="text-editor" />
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/localService/ajustes.json">
+          <provider selected="true" editor-type-id="text-editor" />
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/controller/Home.controller.js">
+          <provider selected="true" editor-type-id="text-editor" />
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/controller/sat/Initial.controller.js">
+          <provider selected="true" editor-type-id="text-editor" />
+        </entry>
+      </file>
+      <file pinned="false" current-in-tab="false">
+        <entry file="file://$PROJECT_DIR$/controller/sat/EscanearEditarCaja.controller.js">
+          <provider selected="true" editor-type-id="text-editor" />
+        </entry>
+      </file>
+    </leaf>
+  </component>
+  <component name="FindInProjectRecents">
+    <findStrings>
+      <find>scanWithoutSkandit</find>
+      <find>package</find>
+      <find>com.idom.sat</find>
+      <find>closeB</find>
+      <find>ComoboBox_motivo</find>
+      <find>oData.CajaCompleta.</find>
+      <find>CajaCompleta.Motivo</find>
+      <find>onChange</find>
+      <find>ModificarDatosCaja</find>
+      <find>buttonTo</find>
+      <find>callOdata</find>
+      <find>input_UMp</find>
+      <find>change</find>
+      <find>initia</find>
+      <find>rea</find>
+      <find>read</find>
+      <find>codCaja</find>
+      <find>ste</find>
+      <find>PesoNuevaCaja</find>
+      <find>PesoNuevoComponente</find>
+      <find>codQr</find>
+      <find>checkError</find>
+      <find>nuevaCajaBoton</find>
+      <find>new</find>
+      <find>button_recepcion_componentes</find>
+      <find>newb</find>
+      <find>select</find>
+      <find>fire</find>
+      <find>sette</find>
+      <find>callOdataObtenerDatosCaja</find>
+    </findStrings>
+    <replaceStrings>
+      <replace>ComponenteSeleccioando</replace>
+      <replace>oModelGlobal.oData.ComponenteSeleccioando</replace>
+    </replaceStrings>
+    <dirStrings>
+      <dir>C:\Users\jon.bilbao\Desktop\SAT\www</dir>
+    </dirStrings>
+  </component>
+  <component name="IdeDocumentHistory">
+    <option name="CHANGED_PATHS">
+      <list>
+        <option value="$PROJECT_DIR$/view/EscanearRecepcion.view.xml" />
+        <option value="$PROJECT_DIR$/view/EscanearAnnadirComopnenteToCaja.view.xml" />
+        <option value="$PROJECT_DIR$/view/EscanearNuevaCaja.view.xml" />
+        <option value="$PROJECT_DIR$/index.html" />
+        <option value="$PROJECT_DIR$/controller/Logon.controller.js" />
+        <option value="$PROJECT_DIR$/view/introducir_peso.view.xml" />
+        <option value="$PROJECT_DIR$/controller/ModificarDatosCaja.controller.js" />
+        <option value="$PROJECT_DIR$/view/ModificarDatosCaja.view.xml" />
+        <option value="$PROJECT_DIR$/controller/Datos_Componente.controller.js" />
+        <option value="$PROJECT_DIR$/controller/DatosComponenteAnnadirComopnenteToCaja.controller.js" />
+        <option value="$PROJECT_DIR$/view/DatosComponenteAnnadirComopnenteToCaja.view.xml" />
+        <option value="$PROJECT_DIR$/view/ObetenerPesoAnnadirComopnenteToCaja.view.xml" />
+        <option value="$PROJECT_DIR$/view/Datos_Componente.view.xml" />
+        <option value="$PROJECT_DIR$/controller/CerrarCaja.controller.js" />
+        <option value="$PROJECT_DIR$/manifest.json" />
+        <option value="$PROJECT_DIR$/view/EscanearEditarCaja.view.xml" />
+        <option value="$PROJECT_DIR$/view/ListadoCajas.view.xml" />
+        <option value="$PROJECT_DIR$/view/Initial.view.xml" />
+        <option value="$PROJECT_DIR$/controller/Initial.controller.js" />
+        <option value="$PROJECT_DIR$/controller/introducir_peso.controller.js" />
+        <option value="$PROJECT_DIR$/controller/ObetenerPesoAnnadirComopnenteToCaja.controller.js" />
+        <option value="$PROJECT_DIR$/controller/ListadoCajas.controller.js" />
+        <option value="$PROJECT_DIR$/view/nueva_caja.view.xml" />
+        <option value="$PROJECT_DIR$/controller/nueva_caja.controller.js" />
+        <option value="$PROJECT_DIR$/view/CerrarCaja.view.xml" />
+        <option value="$PROJECT_DIR$/controller/EscanearRecepcion.controller.js" />
+        <option value="$PROJECT_DIR$/controller/EscanearEditarCaja.controller.js" />
+        <option value="$PROJECT_DIR$/controller/EscanearAnnadirComopnenteToCaja.controller.js" />
+        <option value="$PROJECT_DIR$/controller/EscanearNuevaCaja.controller.js" />
+      </list>
+    </option>
+  </component>
+  <component name="ProjectFrameBounds" extendedState="6">
+    <option name="x" value="115" />
+    <option name="width" value="1340" />
+    <option name="height" value="835" />
+  </component>
+  <component name="ProjectView">
+    <navigator proportions="" version="1">
+      <foldersAlwaysOnTop value="true" />
+    </navigator>
+    <panes>
+      <pane id="ProjectPane">
+        <subPane>
+          <expand>
+            <path>
+              <item name="www" type="b2602c69:ProjectViewProjectNode" />
+              <item name="www" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="www" type="b2602c69:ProjectViewProjectNode" />
+              <item name="www" type="462c0819:PsiDirectoryNode" />
+              <item name="controller" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="www" type="b2602c69:ProjectViewProjectNode" />
+              <item name="www" type="462c0819:PsiDirectoryNode" />
+              <item name="css" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="www" type="b2602c69:ProjectViewProjectNode" />
+              <item name="www" type="462c0819:PsiDirectoryNode" />
+              <item name="i18n" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="www" type="b2602c69:ProjectViewProjectNode" />
+              <item name="www" type="462c0819:PsiDirectoryNode" />
+              <item name="localService" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="www" type="b2602c69:ProjectViewProjectNode" />
+              <item name="www" type="462c0819:PsiDirectoryNode" />
+              <item name="model" type="462c0819:PsiDirectoryNode" />
+            </path>
+            <path>
+              <item name="www" type="b2602c69:ProjectViewProjectNode" />
+              <item name="www" type="462c0819:PsiDirectoryNode" />
+              <item name="view" type="462c0819:PsiDirectoryNode" />
+            </path>
+          </expand>
+          <select />
+        </subPane>
+      </pane>
+      <pane id="Scope" />
+    </panes>
+  </component>
+  <component name="PropertiesComponent">
+    <property name="WebServerToolWindowFactoryState" value="false" />
+    <property name="last_opened_file_path" value="$PROJECT_DIR$/controller" />
+    <property name="nodejs_interpreter_path.stuck_in_default_project" value="undefined stuck path" />
+    <property name="nodejs_npm_path_reset_for_default_project" value="true" />
+    <property name="settings.editor.selected.configurable" value="Settings.Markdown" />
+  </component>
+  <component name="RecentsManager">
+    <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\jon.bilbao\Desktop\SAT\www\controller" />
+      <recent name="C:\Users\jon.bilbao\Desktop\SAT\www\view" />
+    </key>
+  </component>
+  <component name="RunDashboard">
+    <option name="ruleStates">
+      <list>
+        <RuleState>
+          <option name="name" value="ConfigurationTypeDashboardGroupingRule" />
+        </RuleState>
+        <RuleState>
+          <option name="name" value="StatusDashboardGroupingRule" />
+        </RuleState>
+      </list>
+    </option>
+  </component>
+  <component name="RunManager">
+    <configuration name="index.html" type="JavascriptDebugType" temporary="true" nameIsGenerated="true" uri="http://localhost:63342/www/index.html" useBuiltInWebServerPort="true">
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="JavaScript Debug.index.html" />
+      </list>
+    </recent_temporary>
+  </component>
+  <component name="StructureViewFactory">
+    <option name="ACTIVE_ACTIONS" value=",HIDE_INHERITED_FROM_OBJECT" />
+  </component>
+  <component name="SvnConfiguration">
+    <configuration />
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="9f3bfdf2-6ba9-4d9f-866f-9a291e4b18c0" name="Default Changelist" comment="" />
+      <created>1563974792641</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1563974792641</updated>
+      <workItem from="1563974795715" duration="15203000" />
+      <workItem from="1567606548725" duration="2784000" />
+      <workItem from="1567696969984" duration="815000" />
+      <workItem from="1567698722203" duration="69962000" />
+      <workItem from="1568364002806" duration="10616000" />
+      <workItem from="1568816974358" duration="732000" />
+      <workItem from="1568978666600" duration="1397000" />
+      <workItem from="1569103279288" duration="795000" />
+      <workItem from="1569146672577" duration="2423000" />
+      <workItem from="1569171758868" duration="1375000" />
+      <workItem from="1569220839867" duration="981000" />
+      <workItem from="1569222639873" duration="514000" />
+      <workItem from="1569223901937" duration="1239000" />
+      <workItem from="1569226555614" duration="887000" />
+      <workItem from="1569230269017" duration="40477000" />
+      <workItem from="1569859299228" duration="515000" />
+      <workItem from="1573806316073" duration="81000" />
+      <workItem from="1573807922884" duration="41000" />
+      <workItem from="1573808113449" duration="5000" />
+      <workItem from="1573808159464" duration="599000" />
+      <workItem from="1574856601189" duration="13000" />
+      <workItem from="1581328232064" duration="76000" />
+      <workItem from="1581953453963" duration="8000" />
+    </task>
+    <servers />
+  </component>
+  <component name="TimeTrackingManager">
+    <option name="totallyTimeSpent" value="151538000" />
+  </component>
+  <component name="TodoView">
+    <todo-panel id="selected-file">
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+    <todo-panel id="all">
+      <are-packages-shown value="true" />
+      <is-autoscroll-to-source value="true" />
+    </todo-panel>
+  </component>
+  <component name="ToolWindowManager">
+    <frame x="-7" y="-7" width="1550" height="838" extended-state="6" />
+    <layout>
+      <window_info content_ui="combo" id="Project" order="0" sideWeight="0.45833334" visible="true" weight="0.14474554" />
+      <window_info id="Structure" order="1" sideWeight="0.5416667" side_tool="true" visible="true" weight="0.14474554" />
+      <window_info id="Favorites" order="2" sideWeight="0.51140684" side_tool="true" weight="0.312961" />
+      <window_info anchor="bottom" id="Message" order="0" />
+      <window_info anchor="bottom" id="Find" order="1" />
+      <window_info anchor="bottom" id="Run" order="2" />
+      <window_info anchor="bottom" id="Debug" order="3" weight="0.4" />
+      <window_info anchor="bottom" id="Cvs" order="4" weight="0.25" />
+      <window_info anchor="bottom" id="Inspection" order="5" weight="0.4" />
+      <window_info anchor="bottom" id="TODO" order="6" weight="0.32936078" />
+      <window_info anchor="bottom" id="Docker" order="7" show_stripe_button="false" />
+      <window_info anchor="bottom" id="Version Control" order="8" />
+      <window_info active="true" anchor="bottom" id="Terminal" order="9" sideWeight="0.49947312" visible="true" weight="0.2181303" />
+      <window_info anchor="bottom" id="Event Log" order="10" sideWeight="0.50052685" side_tool="true" weight="0.4301192" />
+      <window_info anchor="right" id="Commander" internal_type="SLIDING" order="0" type="SLIDING" weight="0.4" />
+      <window_info anchor="right" id="Ant Build" order="1" weight="0.25" />
+      <window_info anchor="right" content_ui="combo" id="Hierarchy" order="2" weight="0.25" />
+    </layout>
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="1" />
+  </component>
+  <component name="editorHistoryManager">
+    <entry file="file://$PROJECT_DIR$/../../SATv2/www/controller/EscanearRecepcion.controller.js" />
+    <entry file="file://$PROJECT_DIR$/../../SATv2/www/controller/Datos_Componente.controller.js" />
+    <entry file="file://$USER_HOME$/AppData/Local/Temp/7zOCE0E60E0/Datos_Componente.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/imageGallery.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/imageGallery.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/EscanearRecepcion.view.xml" />
+    <entry file="file://$PROJECT_DIR$/view/EscanearNuevaCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/Logon.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/ModificarCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/ModificarCaja.controller.js" />
+    <entry file="uml://JavaScript-modules-diagram/C:/Users/jon.bilbao/Desktop/SAT/www/controller/ModificarDatosCaja.controller.js">
+      <provider selected="true" editor-type-id="UmlEditorProvider">
+        <state>
+          <ID>JavaScript-modules-diagram</ID>
+          <OriginalElement>$PROJECT_DIR$/controller/ModificarDatosCaja.controller.js</OriginalElement>
+          <nodes />
+          <notes />
+          <edges />
+          <settings layout="Hierarchic Group" zoom="1.0" x="652.0" y="238.0" />
+          <SelectedNodes />
+          <Categories>
+            <Category>All</Category>
+          </Categories>
+          <SCOPE>All</SCOPE>
+          <VISIBILITY>Overview</VISIBILITY>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/controller/ModificarDatosCaja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/ModificarDatosCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/i18n/i18n.properties">
+      <provider selected="true" editor-type-id="text-editor">
+        <state>
+          <caret column="11" selection-start-column="6" selection-end-column="11" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/view/EscanearAnnadirComopnenteToCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/view/DatosComponenteAnnadirComopnenteToCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/DatosComponenteAnnadirComopnenteToCaja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/controller/Datos_Componente.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/Datos_Componente.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/CerrarCaja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/index.html">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="112">
+          <caret line="9" column="79" lean-forward="true" selection-start-line="9" selection-start-column="15" selection-end-line="9" selection-end-column="79" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/view/ObetenerPesoAnnadirComopnenteToCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/view/introducir_peso.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/Initial.controller.js" />
+    <entry file="file://$PROJECT_DIR$/controller/introducir_peso.controller.js" />
+    <entry file="file://$PROJECT_DIR$/controller/ObetenerPesoAnnadirComopnenteToCaja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/EscanearEditarCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/view/ListadoCajas.view.xml" />
+    <entry file="file://$PROJECT_DIR$/view/Initial.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/ListadoCajas.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/nueva_caja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/nueva_caja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/view/CerrarCaja.view.xml" />
+    <entry file="file://$PROJECT_DIR$/controller/EscanearRecepcion.controller.js" />
+    <entry file="file://$PROJECT_DIR$/controller/EscanearEditarCaja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/controller/EscanearAnnadirComopnenteToCaja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/controller/EscanearNuevaCaja.controller.js" />
+    <entry file="file://$PROJECT_DIR$/manifest.json">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="2125">
+          <caret line="125" column="26" selection-start-line="125" selection-start-column="26" selection-end-line="125" selection-end-column="26" />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/localService/ajustes.json">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/controller/Home.controller.js">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/controller/sat/Initial.controller.js">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/controller/sat/EscanearEditarCaja.controller.js">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/Component.js">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+    <entry file="file://$PROJECT_DIR$/controller/sat/introducir_peso.controller.js">
+      <provider selected="true" editor-type-id="text-editor" />
+    </entry>
+  </component>
+</project>

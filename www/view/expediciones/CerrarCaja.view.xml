@@ -1,0 +1,62 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml"
+	controllerName="SAT.controller.expediciones.CerrarCaja">
+	<App>
+		<pages>
+			<Page title="{i18n>label_cerrar_caja}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<footer>
+					<Bar class="sapContrast sapContrastPlus" id="bar0">
+						<contentRight>
+							<Button xmlns="sap.m" id="button0" icon="sap-icon://product" press="cerrarCaja"/>
+						</contentRight>
+						<contentLeft>
+							<Button press="volver" xmlns="sap.m" id="buttonVuelta" icon="sap-icon://arrow-left"/>
+						</contentLeft>
+					</Bar>
+				</footer>
+				<content>
+					<List>
+						<InputListItem label="{i18n>label_box}">
+							<Label id="labelCerrar_caja" design="Bold"/>
+						</InputListItem>
+						<InputListItem label="{i18n>label_peso_total}">
+							<Input xmlns="sap.m" id="inputCerrar_peso" 	type="Number" width="40%" fieldWidth="140%"/>
+						</InputListItem>
+						<InputListItem label="{i18n>label_pendiente}">
+							<CheckBox xmlns="sap.m" selected="false" id="checkBoxPendiente" textAlign="Center" width="100%"/>
+						</InputListItem>
+						<InputListItem label="{i18n>label_motivo}">
+							<ComboBox items="{ path: '/results'}" xmlns="sap.m" id="boxCerrar_motivo" width="40%">
+								<core:Item key="{Motdescpend}" text="{Motdescpend}"/>
+							</ComboBox>
+						</InputListItem>
+						<InputListItem label="{i18n>label_observaciones}">
+							<Button tooltip="Cerrar Observaciones" xmlns="sap.m" id="buttonCerrar_observaciones" icon="sap-icon://request" press="insertDialog"/>
+						</InputListItem>
+						<InputListItem label="{i18n>label_ubicacion}">
+							<ComboBox items="{ path: '/results'}" xmlns="sap.m" id="boxCerrar_ubicacion" width="40%">
+								<items>
+									<core:Item key="{Ubicacion}" text="{Ubicacion}"/>
+								</items>
+							</ComboBox>
+						</InputListItem>
+						<InputListItem label="{i18n>label_prov_madera}">
+							<ComboBox items="{ path: '/results'}" xmlns="sap.m" id="boxCerrar_proveedorMadera" width="150px">
+								<items>
+									<core:Item key="{Proveedor}" text="{Provmad}"/>
+								</items>
+							</ComboBox>
+						</InputListItem>
+					</List>
+					<Button xmlns="sap.m" text="Button" id="button_goBackSat" press="action" visible="false"
+						xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+						action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaSAT'\}\}\}"/>
+					<Button xmlns="sap.m" text="Button" id="button_goBackValvula" press="action" visible="false"
+						xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+						action:wiring="\{'press':\{'navigation':\{'routeName':'NuevaCajaValvula'\}\}\}"/>
+					<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="Button" id="button_goMenuPrincipal"
+						press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'MenuPrincipal'\}\}\}" visible="false"/>
+				</content>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

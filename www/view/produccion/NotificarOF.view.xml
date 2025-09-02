@@ -1,0 +1,75 @@
+<mvc:View xmlns="sap.m" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form" xmlns:tnt="sap.tnt" xmlns:vbm="sap.ui.vbm"
+	xmlns:layout="sap.ui.layout" xmlns:c="sap.ui.core" xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns:m="sap.m"
+	xmlns:html="http://www.w3.org/1999/xhtml" beforeRendering="onBeforeRendering" controllerName="SAT.controller.produccion.NotificarOF">
+	<App>
+		<pages>
+			<Page title="{i18n>titulo_notificar_of}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<List>
+					<InputListItem label="QR:">
+						<Label id="qr"/>
+					</InputListItem>
+					<InputListItem label="{i18n>label_of}:">
+						<Label id="of"/>
+					</InputListItem>
+					<InputListItem label="{i18n>label_retrabajo} :">
+						<ObjectStatus class="sapUiNoMarginBottom" active="true" state="Warning" icon="sap-icon://wrench"/>
+						<CheckBox id="checkBoxRetrabajo" selected="false" editable="false"/>
+					</InputListItem>
+
+					<!--Mejora 24ASD017: Incluir Shutdown-->
+					<InputListItem label="{i18n>label_shutdown} :">
+						<ObjectStatus class="sapUiNoMarginBottom" active="true" state="Warning"/>
+						<CheckBox id="checkBoxShutdown" selected="false" editable="false"/>
+					</InputListItem>
+					<!--Mejora 24ASD017: Incluir Shutdown-->
+
+					<InputListItem label="Op nº:">
+						<Select forceSelection="false" id="Select" items="{ path: 'operacion>/OrdenInfo/OperacionesSet/results', sorter: { path: 'NumOperacion' } }" change="cambioSelect" >
+							<core:Item key="{operacion>NumOperacion}" text="{operacion>TxtOperacion}({operacion>NumOperacion})"/>
+						</Select>
+					</InputListItem>
+					<InputListItem label="{i18n>label_tiempo_en_horas}:({operacion>/unidadTiempo})">
+						<Input placeholder="{i18n>placeholder_tiempo}" id="inputTiempo" type="Number"/>
+						
+					</InputListItem>
+					<InputListItem label="{i18n>label_cantidad_en_units}:({operacion>/unidadCantidad})">
+						<Input placeholder="{i18n>label_cantidad_en_units}..." id="inputCantidad" type="Number"/>
+					</InputListItem>
+				</List>
+				<FlexBox alignItems="Center" justifyContent="Center">
+					<items>
+						<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="{i18n>label_boton_abrir_caracteristicas}"
+								id="buttonCarcacteristicas" icon="sap-icon://menu" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'caracteristicasOperacion'\}\}\}"/>
+						<!-- Comentado el 11/01/2022 por nuevo requerimiento eliminar el concepto de Eje Libre -->
+						<!-- <CheckBox xmlns="sap.m" visible="false" text="Eje Libre" selected="{operacion>/selected}" id="checkboxEjeLib"/> -->
+					</items>
+				</FlexBox>
+				<headerContent>
+					<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="buttonCamera"
+						icon="sap-icon://camera" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'imageGalleryProd'\}\}\}"/>
+				</headerContent>
+				<footer>
+					<Bar id="bar0">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="{i18n>label_volver}"
+								id="buttonInicial" icon="sap-icon://sys-back" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Inicial'\}\}\}"/>
+						</contentLeft>
+						<contentMiddle>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="NO OK" id="buttonRealNoOk"
+								icon="sap-icon://alert" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'avisos'\}\}\}" visible="false"/>
+							<Button xmlns="sap.m" text="NO OK" id="button3" icon="sap-icon://alert" press="comprobarCantidad" visible="true"/>
+						</contentMiddle>
+						<contentRight>
+							<Button xmlns="sap.m" visible="true" text="OK" id="botonOk" icon="sap-icon://accept" press="comprobarCaracteristicas"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" text="OK" id="button4"
+								icon="sap-icon://accept" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Inicial'\}\}\}"/>
+
+							<Button xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" xmlns="sap.m" visible="false" text="OK" id="buttonToInitial"
+									icon="sap-icon://accept" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Inicial'\}\}\}"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

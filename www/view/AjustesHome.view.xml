@@ -1,0 +1,40 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml"
+	controllerName="SAT.controller.AjustesHome">
+	<App>
+		<pages>
+			<Page title="{i18n>label_settings}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<List>
+					<InputListItem label="{i18n>sat_AjustesSat_idioma}">
+						<Select forceSelection="false" id="SelectIdiomas"  items="{path: '/Idiomas'}"  change="lenguageChange" >
+							<core:Item key="{clave}" text="{idioma}({clave})"/>
+						</Select>
+					</InputListItem>
+					<InputListItem label="{i18n>sat_Ajustes_enviroment}">
+						<Select forceSelection="false" selectedKey="DES" id="SelectEnviroment" items="{path: '/Entornos'}">
+							<core:Item key="{clave}" text="{enviroment}({clave})"/>
+						</Select>
+					</InputListItem>
+					<!--<InputListItem label="Maquina:">
+						<Select forceSelection="false" selectedKey="DES" id="SelectMaquina" items="{path: '/Maquinas'}">
+							<core:Item key="{clave}" text="{maquina}({clave})"/>
+						</Select>
+					</InputListItem>-->
+<!--					<InputListItem label="Socio:">-->
+<!--						<Input  xmlns="sap.m" type="Number" id="input_user_number" placeholder="Inserte su código.." required="true" />-->
+<!--					</InputListItem>-->
+
+				</List>
+				<content/>
+				<footer>
+					<Bar id="bar0">
+						<contentRight>
+							<Button  xmlns="sap.m" id="navegarInicio" icon="sap-icon://accept" press="action"
+								xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+								action:wiring="\{'press':\{'navigation':\{'routeName':'Home'\}\}\}"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

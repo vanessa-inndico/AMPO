@@ -1,0 +1,42 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:ndc="sap.ndc" xmlns:l="sap.ui.layout" xmlns:f="sap.ui.layout.form"
+	xmlns:tnt="sap.tnt" xmlns:vbm="sap.ui.vbm" xmlns:layout="sap.ui.layout" xmlns:c="sap.ui.core" xmlns:core="sap.ui.core"
+	xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:m="sap.m" xmlns:viz="sap.viz.ui5.controls" xmlns:viz.data="sap.viz.ui5.data"
+	xmlns:viz.feeds="sap.viz.ui5.controls.common.feeds" displayBlock="true" controllerName="SAT.controller.produccion.Inicial">
+	<App id="idAppControl">
+		<pages>
+			<Page title="{i18n>titulo_produccion}" id="__page01" busy="{= ${/busyIndicatorVisible}}">
+				<l:VerticalLayout class="sapUiContentPadding" width="100%">
+					<l:content>
+						<Label text="{i18n>label_introduce_num_of} :" labelFor="InputNoEdit" design="Bold"/>
+						<Input xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" submit="navegar" id="InputNoEdit"
+							class="sapUiSmallMarginBottom" type="Text" placeholder="{i18n>placeholder_numero_of}" enabled="true" editable="true" change="navegar"/>
+						<Label text="{i18n>label_introduce_qr_manual} :" labelFor="InputDisabled" design="Bold"/>
+						<Input xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="scannedValue" placeholder="{i18n>placeholder_qr_manual}"
+							submit="navegar" change="navegar" action:wiring="\{'change':\{'navigation':\{'routeName':'NotificarOF'\}\}\}"/>
+						<Label visible="false" text="Usuario:" design="Bold"/>
+						<!--<Input visible="false" id="usuario" placeholder="Usuario..."/>-->
+					</l:content>
+				</l:VerticalLayout>
+				<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="button0"
+					press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NotificarOF'\}\}\}"/>
+				<content/>
+				<headerContent>
+					<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="buttonAjustes"
+						icon="sap-icon://action-settings" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'AjustesPro'\}\}\}"/>
+				</headerContent>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Home'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0_toHome" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Home'\}\}\}"/>
+						</contentLeft>
+
+						<contentMiddle>
+							<Button xmlns="sap.m"  press="scan" id="button1" icon="sap-icon://bar-code"/>
+							<Button xmlns="sap.m"  press="cerrarEscaner" id="cerrarEscaner" visible="false" icon="sap-icon://decline"/>
+						</contentMiddle>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

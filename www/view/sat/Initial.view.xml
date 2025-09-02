@@ -1,0 +1,75 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"  xmlns:l="sap.ui.layout" controllerName="SAT.controller.sat.Initial">
+	<App id="idAppControl" backgroundImage="localService/fondo.PNG">
+		<pages>
+			<Page backgroundDesign="Transparent" title="AMPO">
+				<content>
+					<l:BlockLayout>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundDesign="Transparent" class="sapUiNoContentPadding">
+								<VBox height="90px"/>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB" class="sapUiNoContentPadding sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center"  class="sapUiTinyMarginTopBottom">
+										<Title id="titleRecepcion" text="{i18n>sat_initial_recepcion}" level="H5" titleStyle="H3" />
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_recepcion_componentes"  icon="sap-icon://inventory"  type="Ghost" width="300px" press="action" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" action:wiring="\{'press':\{'navigation':\{'routeName':'EscanearRecepcion'\}\}\}" />
+
+										</HBox>
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB" class="sapUiNoContentPadding sapUiTinyMarginTopBottom sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+										<Title id="titleNuevaCaja" text="{i18n>sat_initial_nuevaCaja}" level="H5" titleStyle="H3" />
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_nuevaCaja"   icon="sap-icon://product" width="300px"  type="Ghost" press="action" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" action:wiring="\{'press':\{'navigation':\{'routeName':'EscanearNuevaCaja'\}\}\}" />
+										</HBox>
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+						<l:BlockLayoutRow>
+							<l:BlockLayoutCell backgroundColorSet="ColorSet9" backgroundColorShade="ShadeB" class="sapUiNoContentPadding sapUiTinyMarginBeginEnd">
+								<l:content>
+									<VBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+										<Title id="titleListadoCajas" text="{i18n>sat_initial_listaCajas}" level="H5" titleStyle="H3" />
+										<HBox width="90%" justifyContent="Center">
+											<Button id="button_listaCajas" icon="sap-icon://grid" width="300px" type="Ghost"  press="action" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" action:wiring="\{'press':\{'navigation':\{'routeName':'ListadoCajasSat'\}\}\}" />
+										</HBox>
+									</VBox>
+								</l:content>
+							</l:BlockLayoutCell>
+						</l:BlockLayoutRow>
+					</l:BlockLayout>
+				</content>
+				<headerContent>
+					<Button  id="button_AjustesSat" icon="sap-icon://action-settings" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'AjustesSat'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"/>
+				</headerContent>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Home'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button0_toHome" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Home'\}\}\}"/>
+						</contentLeft>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
+
+
+
+
+
+
+
+
+
+
+

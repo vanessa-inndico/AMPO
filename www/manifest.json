@@ -1,0 +1,672 @@
+{
+	"_version": "1.1.0",
+	"sap.app": {
+		"_version": "1.1.0",
+		"id": "fioriAmpo",
+		"type": "application",
+		"i18n": "i18n/i18n.properties",
+		"applicationVersion": {
+			"version": "1.0.0"
+		},
+		"title": "{{appTitle}}",
+		"description": "{{appDescription}}",
+		"resources": "resources.json",
+		"ach": "ach",
+		"sourceTemplate": {
+			"id": "servicecatalog.connectivityComponent",
+			"version": "0.0.0"
+		},
+		"dataSources": {
+			"ZQR002_SRV": {
+				"uri": "/sap/opu/odata/sap/ZQR002_SRV/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"ZQR001_SRV_01": {
+				"uri": "/sap/opu/odata/sap/ZQR001_SRV_01/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"ZQR003_SRV": {
+				"uri": "/sap/opu/odata/sap/ZQR003_SRV/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/metadata.xml"
+				}
+			},
+			"ZCAUTILITIES_SRV": {
+				"uri": "/sap/opu/odata/sap/ZCAUTILITIES_SRV/",
+				"type": "OData",
+				"settings": {
+					"localUri": "localService/metadata.xml"
+				}
+			}
+
+		}
+	},
+	"sap.ui": {
+		"_version": "1.1.0",
+		"technology": "UI5",
+		"icons": {
+			"icon": "",
+			"favIcon": "",
+			"phone": "",
+			"phone@2": "",
+			"tablet": "",
+			"tablet@2": ""
+		},
+		"deviceTypes": {
+			"desktop": true,
+			"tablet": true,
+			"phone": true
+		},
+		"supportedThemes": [
+			"sap_hcb",
+			"sap_bluecrystal"
+		]
+	},
+	"sap.ui5": {
+		"_version": "1.1.0",
+		"rootView": {
+			"viewName": "SAT.view.Home",
+			"type": "XML"
+		},
+		"dependencies": {
+			"minUI5Version": "1.74.1",
+			"libs": {
+				"sap.ui.core": {},
+				"sap.m": {},
+				"sap.ui.layout": {},
+				"openui5.camera": {}
+			}
+		},
+		"contentDensities": {
+			"compact": true,
+			"cozy": true
+		},
+		"models": {
+			"i18n": {
+				"type": "sap.ui.model.resource.ResourceModel",
+				"settings": {
+					"bundleName": "SAT.i18n.i18n"
+				}
+			},
+			"": {
+				"type": "sap.ui.model.odata.v2.ODataModel",
+				"settings": {
+					"defaultOperationMode": "Server",
+					"defaultBindingMode": "OneWay",
+					"defaultCountMode": "Request"
+				},
+				"dataSource": "ZQR002_SRV"
+			}
+		},
+		"resources": {
+			"css": [
+				{
+					"uri": "css/style.css"
+				}
+			]
+		},
+		"resourceRoots": {
+			"openui5.camera": "./thirdparty/openui5/camera/"
+		},
+		"routing": {
+			"config": {
+				"routerClass": "sap.m.routing.Router",
+				"viewType": "XML",
+				"async": true,
+				"viewPath": "SAT.view",
+				"controlAggregation": "pages",
+				"controlId": "idAppControl",
+				"transition": "slide"
+			},
+			"targets": {
+				"caracteristicasOperacion": {
+					"viewType": "XML",
+					"viewName": "produccion.caracteristicasOperacion"
+				},
+				"Initial": {
+					"viewType": "XML",
+					"viewName": "sat.Initial"
+				},
+				"AjustesSat": {
+					"viewType": "XML",
+					"viewName": "sat.AjustesSat"
+				},"AjustesHome": {
+					"viewType": "XML",
+					"viewName": "AjustesHome"
+				},
+				"EscanearRecepcion": {
+					"viewType": "XML",
+					"viewName": "sat.EscanearRecepcion"
+				},
+				"Datos_Componente": {
+					"viewType": "XML",
+					"viewName": "sat.Datos_Componente"
+				},
+				"scan": {
+					"viewType": "HTML",
+					"viewName": "scan"
+				},
+				"introducir_peso": {
+					"viewType": "XML",
+					"viewName": "sat.introducir_peso"
+				},
+				"nueva_caja": {
+					"viewType": "XML",
+					"viewName": "sat.nueva_caja"
+				},
+				"CerrarCajaSat": {
+					"viewType": "XML",
+					"viewName": "sat.CerrarCajaSat"
+				},
+				"ListadoCajasSat": {
+					"viewType": "XML",
+					"viewName": "sat.ListadoCajasSat"
+				},
+				"ModificarCaja": {
+					"viewType": "XML",
+					"viewName": "sat.ModificarCaja"
+				},
+				"ModificarDatosCaja": {
+					"viewType": "XML",
+					"viewName": "sat.ModificarDatosCaja"
+				},
+				"EscanearEditarCaja": {
+					"viewType": "XML",
+					"viewName": "sat.EscanearEditarCaja"
+				},
+				"EscanearUbicacionComponente": {
+					"viewType": "XML",
+					"viewName": "sat.EscanearUbicacionComponente"
+				},
+
+				"imageGallery": {
+					"viewType": "XML",
+					"viewName": "sat.imageGallery"
+				},
+				"imageGalleryComponente": {
+					"viewType": "XML",
+					"viewName": "sat.imageGalleryComponente"
+				},
+				"EscanearNuevaCaja": {
+					"viewType": "XML",
+					"viewName": "sat.EscanearNuevaCaja"
+				},
+				"EscanearAnnadirComopnenteToCaja": {
+					"viewType": "XML",
+					"viewName": "sat.EscanearAnnadirComopnenteToCaja"
+				},
+				"DatosComponenteAnnadirComopnenteToCaja": {
+					"viewType": "XML",
+					"viewName": "sat.DatosComponenteAnnadirComopnenteToCaja"
+				},
+				"ObetenerPesoAnnadirComopnenteToCaja": {
+					"viewType": "XML",
+					"viewName": "sat.ObetenerPesoAnnadirComopnenteToCaja"
+				},
+				"NotificarOF": {
+					"viewType": "XML",
+					"viewName": "produccion.NotificarOF"
+				},
+				"avisos": {
+					"viewType": "XML",
+					"viewName": "produccion.avisos"
+				},
+				"imageGalleryProd": {
+					"viewType": "XML",
+					"viewName": "produccion.imageGalleryProd"
+				},
+				"AjustesPro": {
+					"viewType": "XML",
+					"viewName": "produccion.AjustesPro"
+				},
+				"detallesNotificacion": {
+					"viewType": "XML",
+					"viewName": "produccion.detallesNotificacion"
+				},"Inicial": {
+					"viewType": "XML",
+					"viewName": "produccion.Inicial"
+				},"MenuPrincipal": {
+					"viewType": "XML",
+					"transition": "slide",
+					"clearAggregation": true,
+					"viewName": "expediciones.MenuPrincipal"
+				},
+				"ElegirCaja": {
+					"viewType": "XML",
+					"viewName": "expediciones.ElegirCaja"
+				},
+				"Identificacion": {
+					"viewType": "XML",
+					"viewName": "expediciones.Identificacion"
+				},
+				"PesoValvula": {
+					"viewType": "XML",
+					"viewName": "expediciones.PesoValvula"
+				},
+				"NuevaCajaValvula": {
+					"viewType": "XML",
+					"viewName": "expediciones.NuevaCajaValvula"
+				},
+				"NuevaCajaSAT": {
+					"viewType": "XML",
+					"viewName": "expediciones.NuevaCajaSAT"
+				},
+				"CerrarCaja": {
+					"viewType": "XML",
+					"viewName": "expediciones.CerrarCaja"
+				},
+				"ListadoCajas": {
+					"viewType": "XML",
+					"viewName": "expediciones.ListadoCajas"
+				},
+				"BuscarCaja": {
+					"viewType": "XML",
+					"viewName": "expediciones.BuscarCaja"
+				},
+				"VisualizaCajaValvula": {
+					"viewType": "XML",
+					"viewName": "expediciones.VisualizaCajaValvula"
+				},
+				"VisualizarCajaSAT": {
+					"viewType": "XML",
+					"viewName": "expediciones.VisualizarCajaSAT"
+				},
+				"EscanerInterior": {
+					"viewType": "XML",
+					"viewName": "expediciones.EscanerInterior"
+				},
+				"Ajustes": {
+					"viewType": "XML",
+					"viewName": "expediciones.Ajustes"
+				},
+				"imageGalleryExp": {
+					"viewType": "XML",
+					"viewName": "expediciones.imageGalleryExp"
+				},
+				"imageGallerySAT": {
+					"viewType": "XML",
+					"viewName": "expediciones.imageGallerySAT"
+				},
+				"imageGalleryVerSat": {
+					"viewType": "XML",
+					"viewName": "expediciones.imageGalleryVerSat"
+				},
+				"imageGalleryVerValvula": {
+					"viewType": "XML",
+					"viewName": "expediciones.imageGalleryVerValvula"
+				},
+				"Home": {
+					"viewType": "XML",
+					"viewName": "Home"
+				},
+				"AjustesGlobal": {
+					"viewType": "XML",
+					"viewName": "AjustesGlobal"
+				},
+				"EscanearCaja": {
+					"viewType": "XML",
+					"viewName": "traslado.EscanearCaja"
+				},
+				"EscanearUbicacion": {
+					"viewType": "XML",
+					"viewName": "traslado.EscanearUbicacion"
+				}
+			},
+			"routes": [
+				{
+					"name": "caracteristicasOperacion",
+					"pattern": "caracteristicasOperacion",
+					"target": [
+						"caracteristicasOperacion"
+					]
+				},
+				{
+					"name": "AjustesSat",
+					"pattern": "AjustesSat",
+					"target": [
+						"AjustesSat"
+					]
+				},{
+					"name": "AjustesHome",
+					"pattern": "AjustesHome",
+					"target": [
+						"AjustesHome"
+					]
+				},
+				{
+					"name": "Escanear",
+					"pattern": "Escanear",
+					"target": [
+						"Escanear"
+					]
+				},
+				{
+					"name": "Datos_Componente",
+					"pattern": "Datos_Componente",
+					"target": [
+						"Datos_Componente"
+					]
+				},
+				{
+					"name": "introducir_peso",
+					"pattern": "introducir_peso",
+					"target": [
+						"introducir_peso"
+					]
+				},
+				{
+					"name": "nueva_caja",
+					"pattern": "nueva_caja",
+					"target": [
+						"nueva_caja"
+					]
+				},
+				{
+					"name": "CerrarCajaSat",
+					"pattern": "CerrarCajaSat",
+					"target": [
+						"CerrarCajaSat"
+					]
+				},
+				{
+					"name": "ListadoCajasSat",
+					"pattern": "ListadoCajasSat",
+					"target": [
+						"ListadoCajasSat"
+					]
+				},
+				{
+					"name": "ModificarCaja",
+					"pattern": "ModificarCaja",
+					"target": [
+						"ModificarCaja"
+					]
+				},
+				{
+					"name": "ModificarDatosCaja",
+					"pattern": "ModificarDatosCaja",
+					"target": [
+						"ModificarDatosCaja"
+					]
+				},{
+					"name": "EscanearEditarCaja",
+					"pattern": "EscanearEditarCaja",
+					"target": [
+						"EscanearEditarCaja"
+					]
+				},
+				{
+					"name": "EscanearUbicacionComponente",
+					"pattern": "EscanearUbicacionComponente",
+					"target": [
+						"EscanearUbicacionComponente"
+					]
+				},
+				{
+					"name": "imageGallery",
+					"pattern": "imageGallery",
+					"target": [
+						"imageGallery"
+					]
+				},
+				{
+					"name": "imageGalleryComponente",
+					"pattern": "imageGalleryComponente",
+					"target": [
+						"imageGalleryComponente"
+					]
+				},
+				{
+					"name": "Initial",
+					"pattern": "Initial",
+					"titleTarget": "",
+					"greedy": false,
+					"target": [
+						"Initial"
+					]
+				},
+				{"name": "EscanearRecepcion",
+					"pattern": "EscanearRecepcion",
+					"titleTarget": "",
+					"greedy": false,
+					"target": [
+						"EscanearRecepcion"
+					]
+				},
+				{
+					"name": "EscanearNuevaCaja",
+					"pattern": "EscanearNuevaCaja",
+					"titleTarget": "",
+					"greedy": false,
+					"target": [
+						"EscanearNuevaCaja"
+					]
+				},
+				{
+					"name": "DatosComponenteAnnadirComopnenteToCaja",
+					"pattern": "DatosComponenteAnnadirComopnenteToCaja",
+					"target": [
+						"DatosComponenteAnnadirComopnenteToCaja"
+					]
+				},
+				{
+					"name": "EscanearAnnadirComopnenteToCaja",
+					"pattern": "EscanearAnnadirComopnenteToCaja",
+					"target": [
+						"EscanearAnnadirComopnenteToCaja"
+					]
+				},
+				{
+					"name": "ObetenerPesoAnnadirComopnenteToCaja",
+					"pattern": "ObetenerPesoAnnadirComopnenteToCaja",
+					"target": [
+						"ObetenerPesoAnnadirComopnenteToCaja"
+					]
+				},
+				{
+					"name": "NotificarOF",
+					"pattern": "NotificarOF",
+					"target": [
+						"NotificarOF"
+					]
+				},
+				{
+					"name": "avisos",
+					"pattern": "avisos",
+					"target": [
+						"avisos"
+					]
+				},
+				{
+					"name": "Inicial",
+					"pattern": "Inicial",
+					"target": [
+						"Inicial"
+					]
+				},
+				{
+					"name": "imageGalleryProd",
+					"pattern": "imageGalleryProd",
+					"target": [
+						"imageGalleryProd"
+					]
+				},
+				{
+					"name": "Ajustes",
+					"pattern": "Ajustes",
+					"target": [
+						"Ajustes"
+					]
+				},
+				{
+					"name": "detallesNotificacion",
+					"pattern": "detallesNotificacion",
+					"target": [
+						"detallesNotificacion"
+					]
+				},
+				{
+					"name": "Identificacion",
+					"pattern": "Identificacion",
+					"target": [
+						"Identificacion"
+					]
+				},
+				{
+					"name": "AjustesPro",
+					"pattern": "AjustesPro",
+					"target": [
+						"AjustesPro"
+					]
+				},
+				{
+					"name": "ElegirCaja",
+					"pattern": "ElegirCaja",
+					"target": [
+						"ElegirCaja"
+					]
+				},
+				{
+					"name": "imageGalleryExp",
+					"pattern": "imageGalleryExp",
+					"target": [
+						"imageGalleryExp"
+					]
+				},
+				{
+					"name": "imageGallerySAT",
+					"pattern": "imageGallerySAT",
+					"target": [
+						"imageGallerySAT"
+					]
+				},
+				{
+					"name": "imageGalleryVerValvula",
+					"pattern": "imageGalleryVerValvula",
+					"target": [
+						"imageGalleryVerValvula"
+					]
+				},
+				{
+					"name": "imageGalleryVerSat",
+					"pattern": "imageGalleryVerSat",
+					"target": [
+						"imageGalleryVerSat"
+					]
+				},
+				{
+					"name": "MenuPrincipal",
+					"pattern": "MenuPrincipal",
+					"titleTarget": "",
+					"greedy": false,
+					"target": [
+						"MenuPrincipal"
+					]
+				},
+				{
+					"name": "NuevaCajaValvula",
+					"pattern": "NuevaCajaValvula",
+					"target": [
+						"NuevaCajaValvula"
+					]
+				},
+				{
+					"name": "NuevaCajaSAT",
+					"pattern": "NuevaCajaSAT",
+					"target": [
+						"NuevaCajaSAT"
+					]
+				},
+				{
+					"name": "VisualizaCajaValvula",
+					"pattern": "VisualizaCajaValvula",
+					"target": [
+						"VisualizaCajaValvula"
+					]
+				},
+				{
+					"name": "VisualizarCajaSAT",
+					"pattern": "VisualizarCajaSAT",
+					"target": [
+						"VisualizarCajaSAT"
+					]
+				},
+				{
+					"name": "PesoValvula",
+					"pattern": "PesoValvula",
+					"target": [
+						"PesoValvula"
+					]
+				},
+				{
+					"name": "CerrarCaja",
+					"pattern": "CerrarCaja",
+					"target": [
+						"CerrarCaja"
+					]
+				},
+				{
+					"name": "EscanerInterior",
+					"pattern": "EscanerInterior",
+					"target": [
+						"EscanerInterior"
+					]
+				},
+				{
+					"name": "ListadoCajas",
+					"pattern": "ListadoCajas",
+					"target": [
+						"ListadoCajas"
+					]
+				},
+				{
+					"name": "BuscarCaja",
+					"pattern": "BuscarCaja",
+					"target": [
+						"BuscarCaja"
+					]
+				},
+				{
+					"name": "Home",
+					"pattern": "Home",
+					"target": [
+						"Home"
+					]
+				},
+				{
+					"name": "AjustesGlobal",
+					"pattern": "AjustesGlobal",
+					"target": [
+						"AjustesGlobal"
+					]
+				},
+				{
+					"name": "EscanearCaja",
+					"pattern": "EscanearCaja",
+					"titleTarget": "",
+					"greedy": false,
+					"target": ["EscanearCaja"]
+				},
+				{
+					"name": "EscanearUbicacion",
+					"pattern": "EscanearUbicacion",
+					"titleTarget": "",
+					"greedy": false,
+					"target": ["EscanearUbicacion"]
+				}
+
+			]
+		}
+	},
+	"sap.platform.hcp": {
+		"uri": "webapp",
+		"_version": "1.1.0"
+	}
+}

@@ -1,0 +1,32 @@
+<mvc:View xmlns:html="http://www.w3.org/1999/xhtml" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+	controllerName="SAT.controller.produccion.caracteristicasOperacion">
+	<App id="idAppControl">
+		<pages>
+			<Page title="{i18n>label_caracteristicas}">
+				<content>
+					<List id="listaCaracteristicas">
+						<InputListItem label="{i18n>label_po}:">
+							<Label id="operacion"/>
+						</InputListItem>
+						<InputListItem label="{i18n>label_procedimiento}:">
+							<Label id="procedure"/>
+						</InputListItem>
+					</List>
+				</content>
+				<footer>
+					<Bar id="footer">
+						<contentLeft>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" text="{i18n>label_cancelar}" id="buttonCancelar"
+								icon="sap-icon://sys-back" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NotificarOF'\}\}\}"/>
+						</contentLeft>
+						<contentRight>
+							<Button xmlns="sap.m" visible="true" text="{i18n>label_grabar}" id="botonGrabar" icon="sap-icon://accept" press="grabar"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false"
+								id="buttonNavigateGrabar" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'NotificarOF'\}\}\}"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

@@ -1,0 +1,65 @@
+<mvc:View xmlns:core="sap.ui.core" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" xmlns:html="http://www.w3.org/1999/xhtml" beforeRendering="onBeforeRendering" controllerName="SAT.controller.sat.Datos_Componente">
+	<App>
+		<pages>
+			<Page title="{i18n>sat_Datos_Componente_Title}" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<content>
+					<List width="" sticky="ColumnHeaders">
+						<InputListItem   label="{i18n>sat_Datos_Componente_Pedido}">
+							<Label id="PedidoLabel" text="0000000"/>
+						</InputListItem>
+						<InputListItem id="InputListItemPosicion" label="{i18n>sat_Datos_Componente_Posicion}">
+							<Label id="ItemLabel" text="00"/>
+						</InputListItem>
+						<InputListItem label="{i18n>sat_Datos_Componente_UMP}">
+							<Label id="UMpLabel" text="0000000000"/>
+						</InputListItem>
+						<InputListItem label="{i18n>sat_Datos_Componente_Ubicacion}">
+<!--							<Input id="UbicaionInput" type="Text" valueStateText="00" value="{ path : '/ubicacion', type : 'sap.ui.model.type.String', constraints : { minLength: 1, maxLength: 10 } }" change="onChange"/>-->
+							<ComboBox id="idComboBoxUbicaionInput" items="{path: '/ubicaciones'}"  change="handleChangeComboBox" >
+								<core:Item text="{text}" key="{key}" />
+							</ComboBox>
+							<content/>
+						</InputListItem>
+						<InputListItem id="InputListItemCantidadActual" label="{i18n>sat_Datos_Componente_CantidadActual}">
+							<Label id="CantidadActualLabel" text="0"/>
+						</InputListItem>
+						<InputListItem id="InputListItemCantidadPendiente"  label="{i18n>sat_Datos_Componente_CantidadPendiente}">
+							<Label id="CantidaonChangedPendienteLabel" text="0"/>
+						</InputListItem>
+						<!--Mejora 24ASD017: Incluir Shutdown :)-->
+                        <InputListItem id="Shutdown"  label="{i18n>sat_Datos_Componente_PedidoShutdown}">
+							<content>
+								<CheckBox xmlns="sap.m" id="box_shutdown" selected="false" editable="false" valueState="Information" textAlign="Right" width="100%"/>
+							</content>
+                        </InputListItem>			
+                        <!--Mejora 24ASD017: Incluir Shutdown-->
+					<InputListItem label="{i18n>sat_Datos_Componente_Observaciones}">
+						<Button id="button_texto_libre" icon="sap-icon://write-new-document" press="insertDialog"/>
+					</InputListItem>
+						<InputListItem label="{i18n>sat_Datos_Componente_EscanearUbicacion}">
+							<Button id="button_escanear_ubicacion" icon="sap-icon://bar-code" press="action" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" action:wiring="\{'press':\{'navigation':\{'routeName':'EscanearUbicacionComponente'\}\}\}"/>
+						</InputListItem>
+					</List>
+
+				</content>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Initial'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button xmlns="sap.m" id="button_nav_back" icon="sap-icon://close-command-field" press="popUpTerminar"/>
+							<Button xmlns="sap.m"   visible="false" id="button_TRIKI" icon="sap-icon://close-command-field" press="goBack" />
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="button_TRIKI_triki" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Initial'\}\}\}"/>
+						</contentLeft>
+						<contentMiddle>
+							<Button xmlns="sap.m" id="button_camera" icon="sap-icon://background" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'imageGalleryComponente'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"/>
+						</contentMiddle>
+						<contentRight>
+							<Button xmlns="sap.m" id="button_Save" icon="sap-icon://save" press="popUpGuardarRecepcionNoImagenTomada"/>
+							<Button xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" visible="false" id="button_TRIKIGuardar" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Initial'\}\}\}"/>
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>
+

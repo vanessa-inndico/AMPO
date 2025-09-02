@@ -1,0 +1,27 @@
+trigger:
+  - feat/test-ftp
+ 
+pool:
+  name: 'AMPO'
+ 
+jobs:
+  - job: BuildCordovaApp
+    displayName: "Upload apk to FTP server"
+    steps:
+      # 1. Configurar el directorio de trabajo 
+      - checkout: self
+        displayName: 'Obtener el código fuente'
+
+      # 2. Subir el APK al servidor FTP
+      - task: FtpUpload@2
+        inputs:
+          credentialsOption: 'inputs'
+          serverUrl: 'ftp://10.9.8.49:21'
+          username: 'ftpuser'
+          password: 'ftpuser2025'
+          rootDirectory: './'
+          filePatterns: '*.apk'
+          remoteDirectory: '/apk'
+          clean: false
+          overwrite: true
+        displayName: 'Subir APK al servidor FTP IDOM'

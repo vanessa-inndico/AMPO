@@ -1,0 +1,46 @@
+<mvc:View controllerName="SAT.controller.sat.ListadoCajasSat" xmlns="sap.m" xmlns:semantic="sap.f.semantic" beforeRendering="onBeforeRendering" xmlns:mvc="sap.ui.core.mvc">
+	<App>
+		<pages>
+			<Page title="{i18n>sat_ListaoCajasSat_title}" showHeader="true" id="page" busy="{= ${/busyIndicatorVisible}}">
+				<semantic:SemanticPage id="detailPage" busy="{detailView>/busy}" busyIndicatorDelay="{detailView>/delay}">
+					<semantic:titleHeading>
+						<HBox alignContent="SpaceBetween" alignItems="Center" justifyContent="SpaceBetween" width="100%">
+							<items>
+								<SearchField xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" liveChange="onSearch"  id="field1" />
+								<!--<Button xmlns="sap.m" id="button2" icon="sap-icon://search"/>-->
+							</items>
+						</HBox>
+					</semantic:titleHeading>
+					<semantic:content>
+						<List id="ListCaja" items="{path: '/ListaCajas/Cajas'}">
+							<!--<NotificationListGroup title="{title}" datetime="{Cantidad}" showCloseButton="{showCloseButton}" authorPicture="{authorPicture}"-->
+							<!--	close="{onGroupClose}">-->
+							<NotificationListItem title="{i18n>sat_ListaoCajasSat_Cajs} {Caja}" description="{descripcion}" showCloseButton="false" close="onItemClose" press="onListItemPress" authorPicture="sap-icon://product"/>
+							<!--</NotificationListGroup>-->							
+						</List>
+					</semantic:content>
+					<!--Semantic ShareMenu Buttons-->
+					<semantic:titleExpandedHeading>
+						<Button xmlns="sap.m" text="" id="button1"/>
+					</semantic:titleExpandedHeading>
+				</semantic:SemanticPage>
+				<footer>
+					<Bar id="bar0" validateFieldGroup="action" action:wiring="\{'validateFieldGroup':\{'navigation':\{'routeName':'Initial'\}\}\}" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1">
+						<contentLeft>
+							<Button xmlns="sap.m"  id="button_toInitial" icon="sap-icon://close-command-field" press="goBack"/>
+							<Button visible="false" xmlns="sap.m" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1" id="button_toInitial_triki" icon="sap-icon://close-command-field" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'Initial'\}\}\}"/>
+						</contentLeft>
+						<contentMiddle>
+							<Button xmlns="sap.m" id="button_addComponent" icon="sap-icon://synchronize" press="onDataReceived"/>
+						</contentMiddle>
+						<contentRight>
+							<Button xmlns="sap.m" id="button0_trikiToNuevaCaja" visible="false" press="action" action:wiring="\{'press':\{'navigation':\{'routeName':'nueva_caja'\}\}\}"/>
+							<Button xmlns:semantic="sap.f.semantic" xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m" id="buttonScaner" icon="sap-icon://bar-code" press="action" xmlns:action="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"  action:wiring="\{'press':\{'navigation':\{'routeName':'EscanearEditarCaja'\}\}\}"/>
+
+						</contentRight>
+					</Bar>
+				</footer>
+			</Page>
+		</pages>
+	</App>
+</mvc:View>

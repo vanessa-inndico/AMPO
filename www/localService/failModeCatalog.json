@@ -1,0 +1,45 @@
+{
+	"FailModeCatalog": [
+
+	{
+		"Resultado": "",
+		"Valoracion":"", 
+		"Codigo":"", 
+		"GrupoCodigos":""
+	},{
+		"Resultado": "CLOSE",
+		"Valoracion":"A", 
+		"Codigo":"CL", 
+		"GrupoCodigos":"FAILMODE"
+	},{
+		"Resultado": "CLOSE HIPPS",
+		"Valoracion":"A", 
+		"Codigo":"CLH", 
+		"GrupoCodigos":"FAILMODE"
+	},
+	{
+		"Resultado": "OPEN",
+		"Valoracion":"A", 
+		"Codigo":"OP", 
+		"GrupoCodigos":"FAILMODE"
+	},
+	{
+		"Resultado": "OPEN HIPPS",
+		"Valoracion":"A", 
+		"Codigo":"OPH", 
+		"GrupoCodigos":"FAILMODE"
+	},
+	{
+		"Resultado": "IN PLACE",
+		"Valoracion":"A", 
+		"Codigo":"PL", 
+		"GrupoCodigos":"FAILMODE"
+	},
+	{
+		"Resultado": "IN PLACE HIPPS",
+		"Valoracion":"A", 
+		"Codigo":"PLH", 
+		"GrupoCodigos":"FAILMODE"
+	}
+	]
+}
